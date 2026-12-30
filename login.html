@@ -35,6 +35,7 @@ body{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax
 .arte .topo{display:flex;flex-direction:column;gap:9vh}
 .lado{display:grid;place-items:center;padding:24px 16px} .caixa{width:100%;max-width:392px}
 .caixa h2{font-size:32px;letter-spacing:-.032em} .caixa .marca{display:none}
+.arte{animation:entra .7s cubic-bezier(.2,.8,.2,1)} .caixa{animation:entra .6s .08s cubic-bezier(.2,.8,.2,1) backwards}
 .sub{color:var(--muted);margin-top:8px}
 .google{width:100%;min-height:52px;background:var(--card);border:1px solid var(--line-2);margin-top:28px} .google:hover{background:var(--fill)}
 .divider{display:flex;align-items:center;gap:14px;margin:22px 0;color:var(--muted);font-size:13px} .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -201,6 +202,11 @@ $('#loginForm').addEventListener('submit', async e => {
 $('#forgotLink').addEventListener('click', e => { e.preventDefault(); setMode('forgot'); });
 
 $('#googleBtn').addEventListener('click', async () => {
+  /* Sem o Google ligado no Supabase, o redirecionamento cairia numa página de erro crua. */
+  try{
+    const r = await fetch(`${supabase.supabaseUrl}/auth/v1/settings`, {headers:{apikey: supabase.supabaseKey}});
+    if(r.ok && !(await r.json()).external?.google){ showMsg('O login com Google ainda não está disponível. Entre com e-mail e senha.', true); return; }
+  }catch{}
   const { error } = await supabase.auth.signInWithOAuth({
     provider: 'google',
     options: { redirectTo: location.origin + '/index.html' },

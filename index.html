@@ -80,7 +80,7 @@
           <button class="btn primary" id="continueBtn" style="width:100%;margin-top:14px">Ir para o próximo</button>
         </section>
         <div class="pilha">
-          <section class="card focar escuro"><div class="vidro lin"><div class="cresce"><b id="focoAtalhoNome">Sessão de foco</b><p class="s" id="focoAtalhoInfo">25 minutos</p></div><a href="#foco" data-page="foco" class="btn primary" style="width:44px;padding:0" aria-label="Abrir foco"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></a></div></section>
+          <section class="card focar escuro" id="focoCarrossel"><div class="foco-fotos" aria-hidden="true"><img src="/img/foco-mesa.webp" alt="" width="758" height="502" decoding="async"><img src="/img/foco-lago.webp" alt="" width="758" height="502" decoding="async"><img src="/img/foco-cabana.webp" alt="" width="758" height="502" decoding="async"><img src="/img/foco-fones.webp" alt="" width="758" height="502" decoding="async"></div><div class="foco-pontos" id="focoPontos" role="group" aria-label="Imagens"></div><div class="vidro lin"><div class="cresce"><b id="focoAtalhoNome">Sessão de foco</b><p class="s" id="focoAtalhoInfo">25 minutos</p></div><a href="#foco" data-page="foco" class="btn primary" style="width:44px;padding:0" aria-label="Abrir foco"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></a></div></section>
           <section class="card pad agua-card"><div id="garrafaHoje"></div><div class="cresce"><div class="card-h"><h3>Água</h3><a href="#agua" data-page="agua" class="link">Ver mais</a></div><p class="agua-n num"><b data-agua="total">0 ml</b> de <span data-agua="meta">2 L</span></p><p class="m s" data-agua="frase"></p><div class="goles" id="golesHoje"></div></div></section>
           <section class="card pad"><div class="card-h" style="margin-bottom:2px"><h3>Missões de hoje</h3><a href="#missoes" data-page="missoes" class="link">Ver todas</a></div><div id="missoesHoje"></div></section>
           <section class="card pad"><div class="card-h"><h3>Próxima meta</h3><a href="#metas" data-page="metas" class="link">Ver metas</a></div><div class="goal" id="proxMetaCard"></div></section>
@@ -99,7 +99,11 @@
 
     <!-- METAS -->
     <section class="page" id="page-metas">
-      <div class="acoes"><p class="m"><span id="metasAtivas">0</span> metas ativas, <span id="metasConcluidas">0</span> concluídas, <span id="diasFimAno">0</span> dias até o fim do ano</p><button class="btn primary" id="newGoal"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Nova meta</button></div>
+      <section class="metas-topo escuro">
+        <div class="cresce"><p class="s">Próxima chegada</p><p class="metas-dias num"><b id="metasDias">–</b> <span id="metasDiasTxt"></span></p></div>
+        <div class="vidro metas-nums num"><div><b id="metasAtivas">0</b><span>ativas</span></div><div><b id="metasConcluidas">0</b><span>concluídas</span></div><div><b id="metasMedia">0%</b><span>do caminho</span></div></div>
+        <button class="btn branco" id="newGoal"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Nova meta</button>
+      </section>
       <div class="cols c2" id="goalCards"></div>
     </section>
 
@@ -234,7 +238,7 @@
             <div class="srow" style="display:block"><strong>Cor de destaque</strong><p style="margin-bottom:12px">Temas extras são liberados em Prêmios.</p><div class="escolhas" id="temaGrid"></div></div>
             <div class="srow"><div class="txt"><strong>Sons ao concluir</strong><p>Um toque curto a cada hábito marcado.</p></div><button class="sw" data-pref="sons" aria-pressed="false" aria-label="Sons ao concluir"></button></div>
             <div class="srow"><div class="txt"><strong>Mostrar XP e níveis</strong><p>Desligue para uma visão mais simples.</p></div><button class="sw" data-pref="xp" aria-pressed="true" aria-label="Mostrar XP e níveis"></button></div>
-            <div class="srow"><div class="txt"><strong>Animações</strong><p>Desligue se preferir menos movimento.</p></div><button class="sw" data-pref="anim" aria-pressed="true" aria-label="Animações"></button></div>
+            <div class="srow"><div class="txt"><strong>Animações</strong><p id="movTexto"></p></div><button class="sw" data-pref="mov" aria-pressed="true" aria-label="Animações"></button></div>
           </section>
           <section class="card pad"><div class="card-h"><h3>Notificações</h3></div>
             <div class="srow"><div class="txt"><strong>Notificações neste aparelho</strong><p id="pushTexto"></p></div><button class="sw" id="swPush" aria-pressed="false" aria-label="Notificações neste aparelho"></button></div>
@@ -290,6 +294,7 @@
     <div class="field"><label for="habitNome">Nome</label><input type="text" id="habitNome" required maxlength="60" placeholder="Ex.: Meditar"></div>
     <div class="field"><label for="habitCategoria">Categoria</label><select id="habitCategoria"><option>Saúde</option><option>Estudos</option><option>Pessoal</option></select></div>
     <div class="field-row"><div class="field"><label for="habitEmoji">Emoji</label><input type="text" id="habitEmoji" maxlength="4" value="✅"></div><div class="field"><label for="habitXp">XP por dia</label><input type="number" id="habitXp" min="1" max="100" value="10"></div></div>
+    <div class="field"><label id="habitDiasLabel">Dias da semana</label><div class="dias-semana" id="habitDias" role="group" aria-labelledby="habitDiasLabel"><button type="button" data-dia-semana="1" aria-pressed="true" aria-label="segunda">S</button><button type="button" data-dia-semana="2" aria-pressed="true" aria-label="terça">T</button><button type="button" data-dia-semana="3" aria-pressed="true" aria-label="quarta">Q</button><button type="button" data-dia-semana="4" aria-pressed="true" aria-label="quinta">Q</button><button type="button" data-dia-semana="5" aria-pressed="true" aria-label="sexta">S</button><button type="button" data-dia-semana="6" aria-pressed="true" aria-label="sábado">S</button><button type="button" data-dia-semana="0" aria-pressed="true" aria-label="domingo">D</button></div><p id="habitDiasTexto"></p></div>
     <div class="field"><label>Somar em metas (opcional)</label><p>Cada conclusão soma o valor indicado na meta marcada.</p><div id="habitMetasList" style="display:flex;flex-direction:column;gap:8px;max-height:200px;overflow-y:auto"></div></div>
     <div class="modal-actions"><button type="button" class="btn" id="habitModalCancel">Cancelar</button><button type="submit" class="btn primary" id="habitModalSubmit">Adicionar hábito</button></div>
   </form></div></div>
@@ -301,6 +306,7 @@
     <div class="field"><label for="goalDesc">Descrição</label><input type="text" id="goalDesc" maxlength="140" placeholder="Um livro por mês, no seu ritmo"></div>
     <div class="field-row"><div class="field"><label for="goalAlvo">Alvo</label><input type="number" id="goalAlvo" min="0.01" max="1000000" step="any" value="10"></div><div class="field"><label for="goalUnidade">Unidade</label><input type="text" id="goalUnidade" maxlength="20" placeholder="livros, dias, R$"></div></div>
     <div class="field-row"><div class="field"><label for="goalEmoji">Emoji</label><input type="text" id="goalEmoji" maxlength="4" value="🎯"></div><div class="field"><label for="goalPrazo">Prazo</label><input type="date" id="goalPrazo"></div></div>
+    <div class="field"><label for="goalInicio">Contar a partir de</label><input type="date" id="goalInicio"><p>Hábitos ligados só somam desta data em diante. Vazio conta todo o histórico.</p></div>
     <div class="field"><label>Marcos do caminho (opcional)</label><div id="goalCheckpointsList" style="display:flex;flex-direction:column;gap:8px"></div><div class="lin" style="flex-wrap:wrap"><button type="button" class="btn menor" id="addCheckpointBtn">Adicionar marco</button><button type="button" class="btn menor" id="autoCheckpointBtn">Sugerir 25, 50 e 75%</button></div></div>
     <div class="modal-actions" id="goalModalActions"><button type="button" class="btn" id="goalModalCancel">Cancelar</button><button type="submit" class="btn primary" id="goalModalSubmit">Adicionar meta</button></div>
   </form></div></div>
@@ -382,7 +388,10 @@ function renderProfile(){
 }
 async function adjustXp(delta){
   if(!profile || !delta) return;
+  const nivelAntes = Math.floor((profile.total_xp||0) / 150);
   profile.total_xp = Math.max(0, (profile.total_xp||0) + delta);
+  const nivelAgora = Math.floor(profile.total_xp / 150);
+  if(nivelAgora > nivelAntes && prefs.xp){ toast(`Você chegou ao nível ${nivelAgora + 1}!`); setTimeout(festa, 400); }
   renderProfile();
   renderResumo();
   const { error } = await supabase.from('profiles').update({total_xp: profile.total_xp}).eq('id', currentUser.id);
@@ -400,7 +409,7 @@ function dateStr(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStar
 function hojeStr(){ return dateStr(new Date()); }
 
 function rowToHabit(row){
-  return {id:row.id, nome:row.nome, cat:row.categoria, em:row.emoji, xp:row.xp, createdAt:row.created_at.slice(0,10), streak:0, done:false, melhor:0, taxa:0};
+  return {id:row.id, nome:row.nome, cat:row.categoria, em:row.emoji, xp:row.xp, createdAt:row.created_at.slice(0,10), dias:row.dias ?? [0,1,2,3,4,5,6], streak:0, done:false, melhor:0, taxa:0};
 }
 function rowToGoal(row){
   return {
@@ -408,7 +417,7 @@ function rowToGoal(row){
     at:Number(row.atual), alvo:Number(row.alvo), un:row.unidade, cor:row.cor,
     prazoISO: row.prazo,
     prazo: row.prazo ? new Date(row.prazo+'T00:00:00').toLocaleDateString('pt-BR') : '—',
-    concluidaEm: row.concluida_em,
+    concluidaEm: row.concluida_em, inicio: row.inicio || null, criadaEm: (row.created_at || new Date().toISOString()).slice(0,10),
   };
 }
 function formatNum(n){
@@ -453,7 +462,7 @@ async function recalcularMeta(goalId){
   const links = habitosVinculadosA(goalId);
   if(!links.length) return; // sem hábito vinculado: progresso e checkpoints são manuais, nada a recalcular
 
-  const soma = links.reduce((s, link) => s + (habitLogs.get(link.habit_id)?.size || 0) * Number(link.incremento), 0);
+  const soma = links.reduce((s, link) => s + [...(habitLogs.get(link.habit_id) || [])].filter(d => !meta.inicio || d >= meta.inicio).length * Number(link.incremento), 0);
   meta.at = Math.round(soma * 100) / 100;
 
   const jaConcluida = !!meta.concluidaEm;
@@ -497,32 +506,57 @@ async function loadHabitLogs(){
   }
   aplicarEstatisticasHabitos();
 }
-function calcStreakAtual(logsSet){
+/* ---- dias da semana (0 = domingo). Hábito sem nenhum dia está pausado e sai das contas. ---- */
+let habitosPausados = [];
+const todosHabitos = () => [...habits, ...habitosPausados]; // histórico e exportação incluem os pausados
+const diaDaSemana = ds => new Date(ds + 'T00:00:00').getDay();
+const planejado = (h, ds) => h.dias.includes(diaDaSemana(ds));
+const habitosDeHoje = () => habits.filter(h => h.done || planejado(h, hojeStr()));
+/* Dia em que nada estava previsto não quebra a sequência geral. */
+const diaDeFolga = ds => habits.length > 0 && !habits.some(h => planejado(h, ds));
+function separarPausados(){
+  const todos = [...habits, ...habitosPausados].sort((a, b) => a.createdAt < b.createdAt ? -1 : a.createdAt > b.createdAt ? 1 : 0);
+  habits = todos.filter(h => h.dias.length); habitosPausados = todos.filter(h => !h.dias.length);
+}
+function textoDias(dias){
+  const N = ['dom','seg','ter','qua','qui','sex','sáb'], o = [1,2,3,4,5,6,0].filter(d => dias.includes(d)), k = o.join('');
+  if(!o.length) return 'Pausado'; if(o.length === 7) return 'Todos os dias'; if(k === '12345') return 'Seg a sex'; if(k === '123456') return 'Seg a sáb'; if(k === '60') return 'Fim de semana';
+  const s = o.map(d => N[d]), txt = s.length > 1 ? s.slice(0, -1).join(', ') + ' e ' + s[s.length - 1] : s[0];
+  return txt[0].toUpperCase() + txt.slice(1);
+}
+function calcStreakAtual(logsSet, dias){
   let streak = 0;
-  const cursor = new Date();
+  if(!logsSet.size) return 0;
+  const cursor = new Date(), primeiro = [...logsSet].reduce((a, b) => a < b ? a : b);
   if(!logsSet.has(dateStr(cursor))) cursor.setDate(cursor.getDate() - 1);
-  while(logsSet.has(dateStr(cursor))){ streak++; cursor.setDate(cursor.getDate() - 1); }
+  for(; dateStr(cursor) >= primeiro; cursor.setDate(cursor.getDate() - 1)){
+    if(logsSet.has(dateStr(cursor))) streak++;
+    else if(dias.includes(cursor.getDay())) break; // só a falta em dia previsto quebra
+  }
   return streak;
 }
-function calcMelhorStreak(logsSet){
+function calcMelhorStreak(logsSet, dias){
   const datas = [...logsSet].sort();
   let melhor = 0, atual = 0, anterior = null;
   for(const d of datas){
-    atual = anterior && (new Date(d) - new Date(anterior)) / 86400000 === 1 ? atual + 1 : 1;
+    let segue = !!anterior;
+    if(anterior) for(const c = new Date(anterior + 'T00:00:00'); c.setDate(c.getDate() + 1), dateStr(c) < d;) if(dias.includes(c.getDay())){ segue = false; break; }
+    atual = segue ? atual + 1 : 1;
     melhor = Math.max(melhor, atual);
     anterior = d;
   }
   return melhor;
 }
-function calcTaxa(logsSet, createdAt){
-  const inicio = new Date(createdAt + 'T00:00:00');
-  const dias = Math.max(1, Math.floor((new Date() - inicio) / 86400000) + 1);
-  return Math.round(Math.min(logsSet.size, dias) / dias * 100);
+function calcTaxa(logsSet, createdAt, semana){
+  const hoje = hojeStr(); let previstos = 0;
+  for(const c = new Date(createdAt + 'T00:00:00'); dateStr(c) <= hoje; c.setDate(c.getDate() + 1)) if(semana.includes(c.getDay())) previstos++;
+  previstos = Math.max(1, previstos);
+  return Math.round(Math.min(logsSet.size, previstos) / previstos * 100);
 }
 function fraseMotivacional(){
   if(!habits.length) return 'Comece cadastrando seu primeiro hábito — cada jornada começa com um passo.';
   const done = habits.filter(h => h.done).length;
-  const pctHoje = Math.round(done / habits.length * 100);
+  const deHoje = habitosDeHoje().length, pctHoje = deHoje ? Math.round(done / deHoje * 100) : 0;
   const melhorStreak = habits.reduce((m, h) => Math.max(m, h.streak), 0);
   const taxaMedia = Math.round(habits.reduce((s, h) => s + h.taxa, 0) / habits.length);
 
@@ -541,9 +575,9 @@ function aplicarEstatisticasHabitos(){
   habits.forEach(h => {
     const logs = habitLogs.get(h.id) || new Set();
     h.done = logs.has(hoje);
-    h.streak = calcStreakAtual(logs);
-    h.melhor = calcMelhorStreak(logs);
-    h.taxa = calcTaxa(logs, h.createdAt);
+    h.streak = calcStreakAtual(logs, h.dias);
+    h.melhor = calcMelhorStreak(logs, h.dias);
+    h.taxa = calcTaxa(logs, h.createdAt, h.dias);
   });
   renderHabits(); renderHabitCards(); renderResumo();
   if(typeof renderCalendar === 'function') renderCalendar();
@@ -591,10 +625,10 @@ const conquistas = [
 
 /* Tetos reais: o quanto de xp/hábitos é fisicamente possível alcançar, dado o
    que o usuário tem cadastrado — nenhuma missão pode pedir mais que isso. */
-const maxHabitosHoje = ctx => ctx.totalHabitosCadastrados;
+const maxHabitosHoje = ctx => ctx.planejadosHoje;
 const maxXpHoje = ctx => ctx.xpMaximoPossivelHoje;
-const maxHabitosSemana = ctx => ctx.totalHabitosCadastrados * 7;
-const maxXpSemana = ctx => ctx.xpMaximoPossivelHoje * 7;
+const maxHabitosSemana = ctx => ctx.planejadosSemana;
+const maxXpSemana = ctx => ctx.xpMaximoSemana;
 
 /* ---- desempenho recente → nível de dificuldade ----
    performanceScore (0-100) = 40% taxa de conclusão média das últimas semanas
@@ -680,7 +714,7 @@ function gerarDiaria_Sequencia(ctx, nivel, rng){
   return {metrica:'sequencia', tipo:'SEQUENCIA', em:'🔥', nome:`Complete hábitos ${alvo} dias seguidos`, desc: alvo<=2?'Hoje e ontem.':'Consistência de verdade.', alvo, moedas:moedasPara(rng, dificuldade), dificuldade, calcAt:c=>c.sequenciaGeral};
 }
 function gerarDiaria_Categoria(ctx, nivel, rng){
-  const cats = [...ctx.categoriasComHabito]; if(!cats.length) return null;
+  const cats = [...ctx.categoriasHoje]; if(!cats.length) return null;
   const cat = cats[Math.floor(rng() * cats.length)];
   return {metrica:`categoria_${cat}`, tipo:'CATEGORIA', categoriaAlvo:cat, em:'🎯', nome:`Complete um hábito de ${cat} hoje`, desc:`Cuide dessa área hoje.`, alvo:1, moedas:moedasPara(rng, 'facil'), dificuldade:'facil', calcAt:c=>c.catHoje[cat]||0};
 }
@@ -740,7 +774,7 @@ function gerarSemanal_Categoria(ctx, nivel, rng){
   const cats = [...ctx.categoriasComHabito]; if(!cats.length) return null;
   const cat = cats[Math.floor(rng() * cats.length)];
   const [minB, maxB] = FAIXA_DIAS_SEMANA[nivel];
-  const alvo = numeroNaFaixa(rng, minB, Math.min(maxB, 7), 1);
+  const alvo = numeroNaFaixa(rng, Math.min(minB, ctx.diasDaCategoria(cat)), Math.min(maxB, ctx.diasDaCategoria(cat)), 1);
   const dificuldade = DIFICULDADE_POR_NIVEL[nivel];
   return {metrica:`categoria_${cat}`, tipo:'CATEGORIA', categoriaAlvo:cat, em:'🎯', nome:`Complete hábitos de ${cat} em ${alvo} dias`, desc:`Foco em ${cat} esta semana.`, alvo, moedas:moedasPara(rng, dificuldade), dificuldade, calcAt:c=>c.diasComCategoriaSemana[cat]||0};
 }
@@ -778,8 +812,8 @@ function construirContextoFimDeSemana(sabadoDate){
   const domingoDate = new Date(sabadoDate); domingoDate.setDate(domingoDate.getDate() + 1);
   const dsSab = dateStr(sabadoDate), dsDom = dateStr(domingoDate);
   const logsFds = habitLogRows.filter(r => r.data === dsSab || r.data === dsDom);
-  const habitCatMap = new Map(habits.map(h => [h.id, h.cat]));
-  const habitXpMap = new Map(habits.map(h => [h.id, h.xp]));
+  const habitCatMap = new Map(todosHabitos().map(h => [h.id, h.cat]));
+  const habitXpMap = new Map(todosHabitos().map(h => [h.id, h.xp]));
   return {
     dsSab, dsDom,
     concluidosFds: logsFds.length,
@@ -792,7 +826,8 @@ function construirContextoFimDeSemana(sabadoDate){
 }
 function gerarFimDeSemana(ctx, nivel, rng, sabadoDate){
   const fds = construirContextoFimDeSemana(sabadoDate);
-  const cats = [...ctx.categoriasComHabito];
+  const doFds = habits.filter(h => h.dias.includes(6) || h.dias.includes(0)), vezesFds = h => h.dias.includes(6) + h.dias.includes(0);
+  const cats = [...new Set(doFds.map(h => h.cat))];
   const opcoes = [];
   if(cats.length){
     const cat = cats[Math.floor(rng() * cats.length)];
@@ -802,19 +837,19 @@ function gerarFimDeSemana(ctx, nivel, rng, sabadoDate){
   if(cats.length >= 2){
     opcoes.push({metrica:'fds_catdif', tipo:'FIM_SEMANA', em:'🏆', nome:'Complete hábitos em 2 categorias diferentes no fim de semana', desc:'Sábado e domingo juntos.', alvo:2, moedas:moedasPara(rng,'normal'), dificuldade:'normal', calcAt:()=>fds.categoriasFds.size});
   }
-  const tetoFds = maxHabitosHoje(ctx) * 2;
+  const tetoFds = doFds.reduce((s,h) => s + vezesFds(h), 0);
   if(tetoFds > 0){
     const alvoTotal = Math.max(2, Math.min(3, tetoFds));
     opcoes.push({metrica:'fds_total', tipo:'FIM_SEMANA', em:'🎉', nome:`Complete ${alvoTotal} hábitos durante o fim de semana`, desc:'Sábado e domingo juntos.', alvo:alvoTotal, moedas:moedasPara(rng,'dificil'), dificuldade:'dificil', calcAt:()=>fds.concluidosFds});
     opcoes.push({metrica:'fds_ambos', tipo:'FIM_SEMANA', em:'📅', nome:'Complete hábitos no sábado E no domingo', desc:'Não pode pular nenhum dos dois.', alvo:2, moedas:moedasPara(rng,'dificil'), dificuldade:'dificil', calcAt:()=>(fds.temSabado?1:0)+(fds.temDomingo?1:0)});
   }
-  const tetoXpFds = maxXpHoje(ctx) * 2;
+  const tetoXpFds = doFds.reduce((s,h) => s + h.xp * vezesFds(h), 0);
   if(tetoXpFds > 0){
     const alvoXp = numeroNaFaixa(rng, Math.min(30, tetoXpFds), Math.min(60, tetoXpFds), 5);
     opcoes.push({metrica:'fds_xp', tipo:'FIM_SEMANA', em:'⭐', nome:`Ganhe ${alvoXp} XP durante o fim de semana`, desc:'Sábado e domingo juntos.', alvo:alvoXp, moedas:moedasPara(rng,'normal'), dificuldade:'normal', calcAt:()=>fds.xpFds});
   }
-  if(habits.length){
-    const maisDificil = habits.reduce((a,h) => h.xp > a.xp ? h : a, habits[0]);
+  if(doFds.length){
+    const maisDificil = doFds.reduce((a,h) => h.xp > a.xp ? h : a, doFds[0]);
     opcoes.push({metrica:'fds_dificil', tipo:'FIM_SEMANA', em:'💎', nome:`Complete "${maisDificil.nome}" no fim de semana`, desc:'Seu hábito de maior XP.', alvo:1, moedas:moedasPara(rng,'dificil'), dificuldade:'dificil', calcAt:()=>habitLogRows.some(r => r.habit_id===maisDificil.id && (r.data===fds.dsSab||r.data===fds.dsDom))?1:0});
   }
   if(!opcoes.length) return null;
@@ -835,7 +870,7 @@ const PERSONALIZACAO_PALAVRAS = [
 function semAcento(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 function gerarMissoesPersonalizadas(){
   const geradas = [];
-  for(const h of habits){
+  for(const h of habits.filter(h => planejado(h, hojeStr()))){
     const nomeNorm = semAcento(h.nome.toLowerCase());
     const match = PERSONALIZACAO_PALAVRAS.find(p => p.chaves.some(c => nomeNorm.includes(semAcento(c))));
     if(!match) continue;
@@ -1007,6 +1042,115 @@ function processarFilaToast(){
   }, 2400);
 }
 
+/* ===================== MOVIMENTO =====================
+   Tudo aqui respeita "Animações" em Ajustes e o pedido do sistema por menos movimento. */
+const CURVA = 'cubic-bezier(.2,.8,.2,1)';
+const semMovimento = () => document.body.classList.contains('sem-anim');
+const visivel = el => !!el && el.getClientRects().length > 0;
+function centro(el){ const r = el.getBoundingClientRect(); return {x: r.left + r.width/2, y: r.top + r.height/2}; }
+/* Número que sobe até o valor; o tempo limite garante o valor final mesmo com a aba escondida. */
+function contar(el, valor, texto = n => n.toLocaleString('pt-BR')){
+  if(!el) return;
+  const de = el._valor ?? 0;
+  el._valor = valor;
+  cancelAnimationFrame(el._quadro); clearTimeout(el._fim);
+  if(de === valor || semMovimento() || document.hidden){ el.textContent = texto(valor); return; }
+  const t0 = performance.now(), dur = 750;
+  const passo = t => { const p = Math.min(1, Math.max(0, (t - t0) / dur)); el.textContent = texto(p === 1 ? valor : Math.round(de + (valor - de) * (1 - (1 - p) ** 3))); if(p < 1) el._quadro = requestAnimationFrame(passo); };
+  el._quadro = requestAnimationFrame(passo);
+  el._fim = setTimeout(() => { cancelAnimationFrame(el._quadro); el.textContent = texto(valor); }, dur + 80);
+}
+/* Entrada da página: os cards sobem em sequência e as barras crescem. */
+function animarEntrada(pagina){
+  if(semMovimento() || !pagina) return;
+  const blocos = [...pagina.children].flatMap(e => e.matches('.duas') ? [...e.children].flatMap(c => c.matches('.pilha') ? [...c.children] : c) : e.matches('.cols,.pilha,.badge-grade') ? [...e.children] : e).filter(visivel);
+  blocos.forEach((e, i) => e.animate([{opacity:0, transform:'translateY(18px)'}, {opacity:1, transform:'none'}], {duration:420, delay:Math.min(i, 8) * 45, easing:CURVA, fill:'backwards'}));
+  [...pagina.querySelectorAll('.bar i,.bar-v,.agua-dia b')].filter(visivel).slice(0, 40).forEach((e, i) => {
+    const deitada = e.matches('.bar i');
+    e.style.transformOrigin = deitada ? 'left' : 'bottom';
+    e.animate([{transform: deitada ? 'scaleX(0)' : 'scaleY(0)'}, {transform:'none'}], {duration:650, delay:180 + Math.min(i, 10) * 35, easing:CURVA, fill:'backwards'});
+  });
+}
+function camadaSolta(){
+  let c = $('#camadaMovimento');
+  if(!c){ c = document.createElement('div'); c.id = 'camadaMovimento'; c.setAttribute('aria-hidden', 'true'); document.body.append(c); }
+  return c;
+}
+const CORES_MARCA = ['#22B8FF', '#6C4DFF', '#F0399B', '#FFB52E'], CORES_AGUA = ['#5FE3FF', '#1E9BFF', '#6C4DFF', '#BFEFFF'];
+function soltar({x, y}, {n, cores, forca, queda, tam, dur}){
+  if(semMovimento() || document.hidden) return;
+  const c = camadaSolta();
+  for(let i = 0; i < n; i++){
+    const p = document.createElement('i'), a = Math.PI * 2 * i / n + Math.random() * .5, f = forca * (.55 + Math.random() * .45);
+    const dx = Math.cos(a) * f, dy = Math.sin(a) * f - queda * .5, t = tam * (.6 + Math.random() * .7);
+    p.style.cssText = `left:${x}px;top:${y}px;width:${t}px;height:${queda && i % 2 ? t * .5 : t}px;background:${cores[i % cores.length]};border-radius:${queda && i % 2 ? 2 : 99}px`;
+    c.append(p);
+    p.animate([
+      {transform:'translate(-50%,-50%) scale(.4)', opacity:1, easing:'cubic-bezier(.1,.8,.3,1)'},
+      {transform:`translate(${dx}px,${dy}px) rotate(${Math.random() * 260}deg) scale(1)`, opacity:1, offset:.4, easing:'cubic-bezier(.5,0,.9,.6)'},
+      {transform:`translate(${dx * 1.25}px,${dy + queda}px) rotate(${Math.random() * 620}deg) scale(${queda ? .9 : 0})`, opacity:0}
+    ], {duration: dur * (.8 + Math.random() * .4)}).finished.finally(() => p.remove());
+  }
+}
+const faiscas = el => visivel(el) && soltar(centro(el), {n:12, cores:CORES_MARCA, forca:34, queda:0, tam:7, dur:620});
+let ultimaFesta = 0;
+function festa(el, cores = CORES_MARCA){
+  if(Date.now() - ultimaFesta < 1500) return; // água, dia completo e nível podem coincidir
+  ultimaFesta = Date.now();
+  soltar(visivel(el) ? centro(el) : {x: innerWidth/2, y: innerHeight*.35}, {n:54, cores, forca:Math.min(230, innerWidth*.42), queda:260, tam:10, dur:1700});
+}
+function comemorarHabito(id){
+  const i = $$(`.habit[data-id="${CSS.escape(id)}"] .check`).find(visivel) || $$(`[data-toggle="${CSS.escape(id)}"]`).find(visivel);
+  if(i){ i.classList.add('agora'); faiscas(i); }
+  if(habitosDeHoje().every(h => h.done)) setTimeout(() => festa($('.donut')), 350);
+}
+function moedasVoando(de, n){
+  const alvo = [$('.topbar .coins'), $('.nivel .moeda')].find(visivel);
+  if(!alvo || semMovimento() || document.hidden) return;
+  const c = camadaSolta(), ate = centro(alvo);
+  for(let i = 0; i < Math.min(8, Math.max(4, Math.round(n / 4))); i++){
+    const m = document.createElement('span'); m.className = 'moeda-solta'; m.innerHTML = ic('coin');
+    m.style.left = de.x + 'px'; m.style.top = de.y + 'px'; c.append(m);
+    const ex = (Math.random() - .5) * 90, ey = -30 - Math.random() * 50;
+    m.animate([{transform:'translate(-50%,-50%) scale(.3)', opacity:0, easing:'ease-out'}, {transform:`translate(${ex}px,${ey}px) scale(1.1)`, opacity:1, offset:.35, easing:'cubic-bezier(.5,0,.7,.4)'}, {transform:`translate(${ate.x - de.x}px,${ate.y - de.y}px) scale(.6)`, opacity:.9}], {duration:850, delay:i * 55, fill:'backwards'}).finished.finally(() => m.remove());
+  }
+  alvo.animate([{transform:'none'}, {transform:'scale(1.14)'}, {transform:'none'}], {duration:380, delay:850, easing:CURVA});
+}
+/* Garrafa: a tampa abre, a água cai, o nível sobe com a onda agitada. */
+function servirAgua(ml, bateu){
+  if(semMovimento()) return;
+  $$('.garrafa').filter(visivel).forEach(g => {
+    g.classList.remove('servindo', 'bateu'); void g.getBoundingClientRect(); g.classList.add('servindo');
+    if(bateu) setTimeout(() => g.classList.add('bateu'), 1300);
+    clearTimeout(g._fim); g._fim = setTimeout(() => g.classList.remove('servindo', 'bateu'), bateu ? 3800 : 2300);
+    const s = document.createElement('span'); s.className = 'gole-solto num'; s.textContent = `+${ml} ml`; g.parentNode.append(s);
+    s.animate([{transform:'translate(-50%,10px) scale(.8)', opacity:0}, {transform:'translate(-50%,-8px) scale(1)', opacity:1, offset:.25}, {transform:'translate(-50%,-16px)', opacity:1, offset:.7}, {transform:'translate(-50%,-34px)', opacity:0}], {duration:1700, delay:250, easing:'ease-out', fill:'backwards'}).finished.finally(() => s.remove());
+  });
+  if(bateu) setTimeout(() => festa($$('.garrafa').find(visivel), CORES_AGUA), 1350);
+}
+
+/* ---- carrossel do card de foco ---- */
+(() => {
+  const card = $('#focoCarrossel'), fotos = [...card.querySelectorAll('.foco-fotos img')], pontos = $('#focoPontos');
+  let atual = 0, relogio;
+  pontos.innerHTML = fotos.map((_, i) => `<button type="button" aria-label="Imagem ${i + 1} de ${fotos.length}"></button>`).join('');
+  const mostrar = i => {
+    atual = (i + fotos.length) % fotos.length;
+    fotos.forEach((f, k) => f.classList.toggle('on', k === atual));
+    [...pontos.children].forEach((b, k) => k === atual ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+  };
+  const parar = () => clearInterval(relogio);
+  const rodar = () => { parar(); relogio = setInterval(() => { if(!document.hidden && !semMovimento() && visivel(card)) mostrar(atual + 1); }, 6000); };
+  pontos.addEventListener('click', e => { const i = [...pontos.children].indexOf(e.target.closest('button')); if(i >= 0){ mostrar(i); rodar(); } });
+  card.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse') parar(); });
+  card.addEventListener('pointerleave', rodar);
+  card.addEventListener('focusin', parar); card.addEventListener('focusout', rodar);
+  let x0 = null;
+  card.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive:true});
+  card.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if(Math.abs(d) > 40){ mostrar(atual + (d < 0 ? 1 : -1)); rodar(); } }, {passive:true});
+  mostrar(0); rodar();
+})();
+
 /* ===================== ROTEADOR ===================== */
 const titulos = {
   hoje:['Olá', ''],
@@ -1045,6 +1189,7 @@ function go(page){
   $('#pageTitle').textContent = titulos[page][0];
   $('#pageSub').textContent = titulos[page][1];
   window.scrollTo({top:0});
+  animarEntrada($('#page-' + page));
 }
 function sairDaTelaCheia(){
   document.body.classList.remove('foco-cheio');
@@ -1068,40 +1213,40 @@ const C = 2 * Math.PI * 48;
 function renderHabits(){
   $('#habitList').innerHTML = !habits.length
     ? '<p class="vazio">Nenhum hábito cadastrado. Crie o primeiro para começar a acompanhar seus dias.</p>'
-    : habits.map(h => `
+    : habitosDeHoje().map(h => `
     <div class="habit ${h.done?'feito':''}" data-id="${h.id}">
       <div class="emoji">${esc(h.em)}</div>
       <div class="info"><strong>${esc(h.nome)}</strong><span>${esc(h.cat)}</span></div>
       <span class="streak-n" title="Dias seguidos">${ic('flame','p')}${h.streak}</span>
       <span class="xp-pill xp-ui">${h.xp} XP</span>
       <button class="check" aria-pressed="${h.done}" aria-label="Concluir ${esc(h.nome)}"><i>${ic('check')}</i></button>
-    </div>`).join('');
+    </div>`).join('') + (() => { const folga = habits.filter(h => !h.done && !planejado(h, hojeStr())); return folga.length ? `<p class="m s folga">Hoje é folga de ${folga.map(h => esc(h.nome)).join(', ')}.</p>` : ''; })();
 }
 function renderResumo(){
-  const done = habits.filter(h => h.done);
+  const previstos = habitosDeHoje(), done = habits.filter(h => h.done);
   const mult = typeof xpDobroAtivo === 'function' && xpDobroAtivo() ? 2 : 1;
   const todayXp = done.reduce((s,h) => s + h.xp, 0) * mult;
-  const pct = habits.length ? Math.round(done.length / habits.length * 100) : 0;
+  const pct = previstos.length ? Math.round(done.length / previstos.length * 100) : 0;
   const total = profile?.total_xp ?? 0, lvlXp = total % 150;
   const nivel = Math.floor(total / 150) + 1;
   const seq = sequenciaGeralAtual();
 
   $('#ring').style.strokeDashoffset = C - C * pct / 100;
   $('#ring').style.opacity = pct ? 1 : 0;
-  $('#pct').textContent = pct + '%';
-  $('#cSummary').textContent = `${done.length} de ${habits.length} concluídos`;
+  contar($('#pct'), pct, n => n + '%');
+  $('#cSummary').textContent = `${done.length} de ${previstos.length} concluídos`;
   $('#todayXp').textContent = todayXp;
-  $('#todayMax').textContent = habits.reduce((s,h) => s + h.xp, 0) * mult;
+  $('#todayMax').textContent = previstos.reduce((s,h) => s + h.xp, 0) * mult;
   $('#progLevel').textContent = `Nível ${nivel}`;
   $('#lvlXp').textContent = $('#sideXp').textContent = lvlXp;
   $('#lvlBar').style.width = $('#sideBar').style.width = lvlXp/150*100 + '%';
-  $('#totalXp').textContent = total;
-  $('#streakGeral').textContent = $('#sideStreak').textContent = seq;
+  contar($('#totalXp'), total, String);
+  contar($('#streakGeral'), seq, String); $('#sideStreak').textContent = seq;
   const gelos = freezesDisponiveis();
   $('#freezeTag').style.display = gelos ? '' : 'none';
   $('#freezeN').textContent = gelos === 1 ? '1 congelamento' : `${gelos} congelamentos`;
 
-  const t = $('#hintTitle'), p = $('#hintText'), faltam = habits.length - done.length;
+  const t = $('#hintTitle'), p = $('#hintText'), faltam = previstos.length - done.length;
   if(!habits.length){ t.textContent = 'Crie seu primeiro hábito'; p.textContent = 'Comece com algo pequeno.'; }
   else if(!faltam){ t.textContent = 'Dia completo'; p.textContent = 'Tudo o que você planejou foi feito.'; }
   else if(!done.length){ t.textContent = 'Comece por um hábito'; p.textContent = 'O primeiro é o mais difícil.'; }
@@ -1122,7 +1267,7 @@ $('#habitList').addEventListener('click', e => {
   setHabitDone(h.id, !h.done);
 });
 $('#continueBtn').addEventListener('click', () => {
-  const next = habits.find(h => !h.done);
+  const next = habitosDeHoje().find(h => !h.done);
   if(!next){ toast('Tudo concluído por hoje. Bom trabalho!'); return; }
   const el = $(`.habit[data-id="${next.id}"]`);
   el.scrollIntoView({behavior:'smooth', block:'center'});
@@ -1138,16 +1283,16 @@ function renderHabitCards(){
     <div class="card hcard">
       <div class="top">
         <div class="emoji">${esc(h.em)}</div>
-        <div class="cresce"><h4>${esc(h.nome)}</h4><div class="sub">${esc(h.cat)}<span class="xp-ui">, ${h.xp} XP por dia</span></div></div>
+        <div class="cresce"><h4>${esc(h.nome)}</h4><div class="sub">${esc(h.cat)}<span class="xp-ui">, ${h.xp} XP</span><br>${textoDias(h.dias)}</div></div>
         <button class="icon-btn-sm" data-edit="${h.id}" aria-label="Editar ${esc(h.nome)}">${ic('pen')}</button>
         <button class="icon-btn-sm danger" data-delete="${h.id}" aria-label="Excluir ${esc(h.nome)}">${ic('trash')}</button>
       </div>
-      <div class="quinze" role="img" aria-label="Últimos 21 dias">${dias.map(d => `<i class="${logs.has(d)?'on':''}" title="${d.split('-').reverse().join('/')}"></i>`).join('')}</div>
+      <div class="quinze" role="img" aria-label="Últimos 21 dias">${dias.map(d => `<i class="${logs.has(d) ? 'on' : planejado(h, d) ? '' : 'folga'}" title="${d.split('-').reverse().join('/')}"></i>`).join('')}</div>
       ${renderMetasDoHabitoTag(h)}
       <div class="foot"><span class="lin" style="gap:4px" title="Sequência atual">${ic('flame','p')}${h.streak}</span><span>recorde ${h.melhor}</span><span>${h.taxa}%</span>
         <button class="btn menor ${h.done?'':'primary'}" data-toggle="${h.id}">${h.done ? 'Desmarcar' : 'Marcar hoje'}</button>
       </div>
-    </div>`; }).join('');
+    </div>`; }).join('') + habitosPausados.map(h => `<div class="card hcard pausado"><div class="top"><div class="emoji">${esc(h.em)}</div><div class="cresce"><h4>${esc(h.nome)}</h4><div class="sub">Pausado, histórico guardado</div></div><button class="icon-btn-sm danger" data-delete="${h.id}" aria-label="Excluir ${esc(h.nome)}">${ic('trash')}</button></div><div class="foot"><span>${(habitLogs.get(h.id)?.size || 0)} dias registrados</span><button class="btn menor" data-retomar="${h.id}">Retomar</button></div></div>`).join('');
 }
 $('#habitCards').addEventListener('click', e => {
   const toggleBtn = e.target.closest('[data-toggle]');
@@ -1155,7 +1300,9 @@ $('#habitCards').addEventListener('click', e => {
   const editBtn = e.target.closest('[data-edit]');
   if(editBtn){ openHabitModal(habits.find(x => x.id === editBtn.dataset.edit)); return; }
   const delBtn = e.target.closest('[data-delete]');
-  if(delBtn){ excluirHabito(habits.find(x => x.id === delBtn.dataset.delete)); return; }
+  if(delBtn){ excluirHabito([...habits, ...habitosPausados].find(x => x.id === delBtn.dataset.delete)); return; }
+  const retomar = e.target.closest('[data-retomar]');
+  if(retomar){ openHabitModal(habitosPausados.find(x => x.id === retomar.dataset.retomar)); marcarDias([0,1,2,3,4,5,6]); }
 });
 
 async function excluirHabito(h){
@@ -1163,7 +1310,7 @@ async function excluirHabito(h){
   const metasAfetadas = new Set(metasVinculadasA(h.id).map(l => l.goal_id));
   const { error } = await supabase.from('habits').delete().eq('id', h.id);
   if(error){ toast('Não foi possível excluir o hábito.'); return; }
-  habits = habits.filter(x => x.id !== h.id);
+  habits = habits.filter(x => x.id !== h.id); habitosPausados = habitosPausados.filter(x => x.id !== h.id);
   habitLogs.delete(h.id);
   habitLogRows = habitLogRows.filter(r => r.habit_id !== h.id);
   habitGoals = habitGoals.filter(l => l.habit_id !== h.id);
@@ -1175,6 +1322,12 @@ async function excluirHabito(h){
 
 /* ---- novo hábito / editar hábito (form conectado ao Supabase) ---- */
 let habitoEditando = null;
+function lerDias(){ return $$('#habitDias [aria-pressed="true"]').map(b => +b.dataset.diaSemana).sort(); }
+function marcarDias(dias){
+  $$('#habitDias button').forEach(b => b.setAttribute('aria-pressed', dias.includes(+b.dataset.diaSemana)));
+  $('#habitDiasTexto').textContent = dias.length ? textoDias(dias) + '. Nos outros dias a sequência não quebra.' : 'Sem nenhum dia, o hábito fica pausado e guarda o histórico.';
+}
+$('#habitDias').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); marcarDias(lerDias()); });
 function renderHabitMetasChecklist(vinculosAtuais){
   $('#habitMetasList').innerHTML = !metas.length
     ? `<p style="color:var(--muted);font-size:12.5px">Crie uma meta primeiro para poder vincular um hábito a ela.</p>`
@@ -1211,12 +1364,14 @@ function openHabitModal(habito){
     $('#habitCategoria').value = habito.cat;
     $('#habitEmoji').value = habito.em;
     $('#habitXp').value = habito.xp;
+    marcarDias(habito.dias);
     renderHabitMetasChecklist(metasVinculadasA(habito.id));
   } else {
     $('#habitModalTitle').textContent = 'Novo hábito';
     $('#habitModalSubmit').textContent = 'Adicionar hábito';
     $('#habitEmoji').value = '✅';
     $('#habitXp').value = 10;
+    marcarDias([0,1,2,3,4,5,6]);
     renderHabitMetasChecklist([]);
   }
   $('#habitModalOverlay').classList.add('on');
@@ -1270,13 +1425,15 @@ $('#habitForm').addEventListener('submit', async e => {
     categoria: $('#habitCategoria').value,
     emoji: $('#habitEmoji').value.trim() || '✅',
     xp: Math.max(1, +$('#habitXp').value || 10),
+    dias: lerDias(),
   };
   const vinculos = lerVinculosDoFormulario();
   if(habitoEditando){
     submitBtn.disabled = true; submitBtn.textContent = 'Salvando…';
     const { error } = await supabase.from('habits').update(payload).eq('id', habitoEditando.id);
     if(error){ submitBtn.disabled = false; submitBtn.textContent = 'Salvar alterações'; toast('Não foi possível salvar as alterações.'); return; }
-    Object.assign(habitoEditando, {nome: payload.nome, cat: payload.categoria, em: payload.emoji, xp: payload.xp});
+    Object.assign(habitoEditando, {nome: payload.nome, cat: payload.categoria, em: payload.emoji, xp: payload.xp, dias: payload.dias});
+    separarPausados();
     await salvarVinculosDoHabito(habitoEditando.id, vinculos);
     submitBtn.disabled = false; submitBtn.textContent = 'Salvar alterações';
     aplicarEstatisticasHabitos();
@@ -1286,7 +1443,7 @@ $('#habitForm').addEventListener('submit', async e => {
     submitBtn.disabled = true; submitBtn.textContent = 'Adicionando…';
     const { data, error } = await supabase.from('habits').insert(payload).select().single();
     if(error){ submitBtn.disabled = false; submitBtn.textContent = 'Adicionar hábito'; toast('Não foi possível salvar o hábito.'); return; }
-    habits.push(rowToHabit(data));
+    habits.push(rowToHabit(data)); separarPausados();
     await salvarVinculosDoHabito(data.id, vinculos);
     submitBtn.disabled = false; submitBtn.textContent = 'Adicionar hábito';
     aplicarEstatisticasHabitos();
@@ -1329,6 +1486,7 @@ async function setHabitDone(id, done){
   const ok = await marcarHabitoNoDia(id, hojeStr(), done);
   if(!ok) return;
   aplicarEstatisticasHabitos();
+  if(done) comemorarHabito(id);
   const dobro = xpDobroAtivo();
   const xp = h.xp * (dobro ? 2 : 1);
   if(done){ tocarSom(); toast(prefs.xp ? `${h.nome} concluído, +${xp} XP${dobro ? ' em dobro' : ''}` : `${h.nome} concluído`); }
@@ -1370,58 +1528,96 @@ function renderProxMeta(){
   const pc = Math.min(100, Math.round(meta.at / meta.alvo * 100));
   wrap.innerHTML = `<div class="emoji">${esc(meta.em)}</div><div class="txt"><strong>${esc(meta.nome)}</strong><span class="nums num">${formatNum(meta.at)} de ${formatNum(meta.alvo)} ${esc(meta.un)}</span><div class="bar" style="margin-top:9px"><i style="width:${pc}%"></i></div></div>`;
 }
+/* Capa da meta: escolhida pelo assunto do nome, da descrição e dos hábitos ligados. */
+const CAPAS_META = [
+  ['corrida', /corr(er|ida|o)|caminha|maratona|\bkm\b/], ['academia', /academia|treino|muscula|exercic|\bgym\b/],
+  ['violao', /viol[ao]|guitarra|music|tocar|piano|canto/], ['livros', /\bler\b|livro|leitura|pagina/],
+  ['estudo', /estud|concurso|prova|\bcfo\b|pmba|faculdade|curso|ingles|enem|materia/],
+];
+function capaDaMeta(m, ligados){
+  const achar = t => CAPAS_META.find(([, r]) => r.test(semAcento(t.toLowerCase())))?.[0];
+  return `/img/meta-${achar(m.nome) || achar(`${m.desc} ${m.un}`) || achar(ligados.map(h => h.nome).join(' ')) || 'geral'}.webp`;
+}
+const diasAte = ds => Math.round((new Date(ds + 'T00:00:00') - new Date(hojeStr() + 'T00:00:00')) / 86400000);
+/* Compara o que já foi feito com o que seria esperado para hoje, do início até o prazo. */
+function ritmoDaMeta(m){
+  if(m.at >= m.alvo) return {cls:'ok', ic:'check', rotulo:'Concluída', texto:'Você chegou lá.'};
+  if(!m.prazoISO) return {cls:'', ic:'flag', rotulo:'Sem prazo', texto:`Faltam ${formatNum(m.alvo - m.at)} ${m.un}.`};
+  const restam = diasAte(m.prazoISO), falta = m.alvo - m.at;
+  if(restam < 0) return {cls:'ruim', ic:'cal', rotulo:'Prazo encerrado', texto:`Faltaram ${formatNum(falta)} ${m.un}. Edite o prazo para continuar.`};
+  const inicio = m.inicio || m.criadaEm, total = Math.max(1, diasAte(m.prazoISO) - diasAte(inicio) + 1), passados = Math.max(0, -diasAte(inicio));
+  const esperado = m.alvo * passados / total, porSemana = falta / Math.max(1, restam + 1) * 7;
+  const dias = restam + 1, porDia = habitosVinculadosA(m.id).reduce((s, l) => s + Number(l.incremento), 0);
+  if(porDia && falta > porDia * dias) return {cls:'ruim', ic:'cal', rotulo:'Não cabe no prazo', texto:`Faltam ${formatNum(falta)} ${m.un} e ${dias === 1 ? 'resta 1 dia' : `restam ${dias} dias`}. Mude o prazo ou o alvo.`};
+  const plano = restam === 0 ? `É hoje: faltam ${formatNum(falta)} ${m.un}.` : restam < 7 ? `Faltam ${formatNum(falta)} ${m.un} em ${dias} dias.` : porSemana >= 1 ? `Faltam ${formatNum(falta)}. Mire em ${Math.ceil(porSemana - .05)} por semana.` : `Faltam ${formatNum(falta)}. Basta 1 a cada ${Math.floor(dias / falta)} dias.`;
+  if(m.at + m.alvo * .04 < esperado) return {cls:'atencao', ic:'bolt', rotulo:'Atrasada', texto:plano};
+  return {cls:'ok', ic:'chart', rotulo: m.at > esperado + m.alvo * .08 ? 'Adiantada' : 'No ritmo', texto:plano};
+}
+function metaHTML(m){
+  const pc = m.alvo ? Math.min(100, Math.round(m.at / m.alvo * 100)) : 0;
+  const cps = checkpointsDaMeta(m.id), ligados = habitosVinculadosA(m.id).map(l => habits.find(h => h.id === l.habit_id)).filter(Boolean);
+  const manual = !habitosVinculadosA(m.id).length, r = ritmoDaMeta(m), restam = m.prazoISO ? diasAte(m.prazoISO) : null;
+  const prazo = restam === null ? '' : restam < 0 ? 'Encerrou em ' + m.prazo : restam === 0 ? 'Termina hoje' : restam === 1 ? 'Falta 1 dia' : `Faltam ${restam} dias`;
+  return `<article class="card meta-card ${m.at >= m.alvo ? 'feita' : ''}">
+    <div class="meta-capa escuro" style="background-image:url(${capaDaMeta(m, ligados)})">
+      <div class="lin"><span class="meta-emoji">${esc(m.em)}</span>${prazo && m.at < m.alvo ? `<span class="meta-prazo num" title="Até ${m.prazo}">${prazo}</span>` : ''}
+        <span class="lin" style="gap:6px;margin-left:auto"><button class="icon-btn-sm" data-edit-goal="${m.id}" aria-label="Editar ${esc(m.nome)}">${ic('pen')}</button><button class="icon-btn-sm danger" data-delete-goal="${m.id}" aria-label="Excluir ${esc(m.nome)}">${ic('trash')}</button></span></div>
+      <div><h3>${esc(m.nome)}</h3>${m.desc ? `<p class="s">${esc(m.desc)}</p>` : ''}</div>
+    </div>
+    <div class="meta-corpo">
+      <div class="lin meta-num"><p class="num"><b>${formatNum(m.at)}</b> de ${formatNum(m.alvo)} ${esc(m.un)}</p>
+        ${manual ? `<span class="lin" style="gap:8px"><button class="btn ico-p" data-passo="-1" data-meta="${m.id}" aria-label="Tirar 1 de ${esc(m.nome)}" ${m.at <= 0 ? 'disabled' : ''}>−</button><button class="btn primary ico-p" data-passo="1" data-meta="${m.id}" aria-label="Somar 1 em ${esc(m.nome)}" ${m.at >= m.alvo ? 'disabled' : ''}>${ic('plus')}</button></span>` : `<strong class="num meta-pc">${pc}%</strong>`}</div>
+      <div class="meta-trilha" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}" aria-label="${esc(m.nome)}"><div class="bar"><i style="width:${pc}%"></i></div>${cps.map(cp => `<span class="meta-no ${cp.atingido ? 'on' : ''}" style="left:${Math.min(100, cp.valor / m.alvo * 100)}%" title="${formatNum(cp.valor)} ${esc(m.un)}"></span>`).join('')}</div>
+      ${cps.some(c => c.rotulo) || (cps.length && manual) ? `<div class="meta-marcos">${cps.map(cp => { const t = `${cp.atingido ? ic('check','p') : ''}${esc(cp.rotulo || formatNum(cp.valor) + ' ' + m.un)}`; return manual ? `<button type="button" class="tag ${cp.atingido ? 'ok' : ''}" data-toggle-cp="${cp.id}" data-goal-cp="${m.id}" aria-pressed="${!!cp.atingido}">${t}</button>` : `<span class="tag ${cp.atingido ? 'ok' : ''}">${t}</span>`; }).join('')}</div>` : ''}
+      <div class="meta-ritmo ${r.cls}">${ic(r.ic)}<div><strong>${r.rotulo}</strong><p>${esc(r.texto)}</p></div></div>
+      ${ligados.length ? `<p class="m s">Soma sozinha com ${ligados.map(h => `${esc(h.em)} ${esc(h.nome)}`).join(', ')}</p>` : ''}
+    </div>
+  </article>`;
+}
 function renderGoals(){
+  const peso = m => m.at >= m.alvo ? 2 : m.prazoISO && diasAte(m.prazoISO) < 0 ? 1 : 0;
+  const ativas = metas.filter(m => m.at < m.alvo), proximos = ativas.filter(m => m.prazoISO && diasAte(m.prazoISO) >= 0).map(m => m.prazoISO).sort();
   $('#goalCards').innerHTML = !metas.length
     ? `<section class="card pad lin"><img class="mini" src="/img/montanha.webp" alt=""><div class="cresce"><strong>Nenhuma meta ainda</strong><p class="m s">Crie a primeira e ligue seus hábitos a ela.</p></div></section>`
-    : metas.map(m => {
-      const pc = m.alvo ? Math.min(100, Math.round(m.at/m.alvo*1000)/10) : 0;
-      const cps = checkpointsDaMeta(m.id);
-      const habitosLigados = habitosVinculadosA(m.id).map(l => habits.find(h => h.id === l.habit_id)).filter(Boolean);
-      const concluida = !!m.concluidaEm;
-      return `<div class="card pad">
-        <div style="display:flex;gap:10px;align-items:flex-start">
-          <div class="goal" style="margin:0;flex:1;min-width:0">
-            <div class="emoji">${esc(m.em)}</div>
-            <div class="txt">
-              <strong style="font-size:17px">${esc(m.nome)}</strong>
-              <span class="nums num">${formatNum(m.at)} de ${formatNum(m.alvo)} ${esc(m.un)}</span>
-              ${m.desc ? `<p class="m s">${esc(m.desc)}</p>` : ''}
-            </div>
-          </div>
-          <div style="display:flex;gap:6px;flex-shrink:0">
-            <button class="icon-btn-sm" data-edit-goal="${m.id}" aria-label="Editar ${esc(m.nome)}">${ic('pen')}</button>
-            <button class="icon-btn-sm danger" data-delete-goal="${m.id}" aria-label="Excluir ${esc(m.nome)}">${ic('trash')}</button>
-          </div>
-        </div>
-        <div class="meta-barra"><div class="bar"><i style="width:${pc}%"></i></div>
-          ${cps.map(cp => `<div class="checkpoint-marker ${cp.atingido?'atingido':''}" style="left:${Math.min(100, cp.valor/m.alvo*100)}%" title="${cp.rotulo ? esc(cp.rotulo) + ': ' : ''}${formatNum(cp.valor)} ${esc(m.un)}"></div>`).join('')}
-        </div>
-        ${cps.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">${cps.map(cp => {
-          const rotuloTxt = esc(cp.rotulo || formatNum(cp.valor) + ' ' + m.un);
-          const marca = cp.atingido ? ic('check','p') : '';
-          return !habitosLigados.length
-            ? `<button type="button" class="tag ${cp.atingido?'ok':''}" data-toggle-cp="${cp.id}" data-goal-cp="${m.id}" style="min-height:36px" aria-pressed="${!!cp.atingido}" title="Marcar manualmente (meta sem hábito vinculado)">${marca}${rotuloTxt}</button>`
-            : `<span class="tag ${cp.atingido?'ok':''}" title="Desbloqueado automaticamente pelos hábitos vinculados">${marca}${rotuloTxt}</span>`;
-        }).join('')}</div>` : ''}
-        <div style="display:flex;color:var(--muted);font-size:12.5px">
-          <span>${concluida ? 'Concluída' : pc + '% concluído'}</span><span style="margin-left:auto">${m.prazoISO ? 'Até ' + m.prazo : 'Sem prazo'}</span>
-        </div>
-        ${habitosLigados.length ? `<div style="font-size:11.5px;color:var(--muted-2);margin-top:8px">Somam nesta meta: ${habitosLigados.map(h=>`${esc(h.em)} ${esc(h.nome)}`).join(', ')}</div>` : ''}
-      </div>`;
-    }).join('');
-  $('#metasAtivas').textContent = `${metas.filter(m => m.at < m.alvo).length}/${limiteMetas()}`;
-  $('#metasConcluidas').textContent = metas.filter(m => m.at >= m.alvo).length;
-  const fimAno = new Date(new Date().getFullYear(), 11, 31);
-  $('#diasFimAno').textContent = Math.max(0, Math.ceil((fimAno - new Date()) / 86400000));
+    : [...metas].sort((a, b) => peso(a) - peso(b)).map(metaHTML).join('');
+  $('#metasAtivas').textContent = `${ativas.length} de ${limiteMetas()}`;
+  $('#metasConcluidas').textContent = metas.length - ativas.length;
+  $('#metasMedia').textContent = metas.length ? Math.round(metas.reduce((s, m) => s + Math.min(1, m.at / m.alvo), 0) / metas.length * 100) + '%' : '0%';
+  /* mostra o prazo que reúne mais metas, não um isolado que vence antes */
+  const maisUsado = proximos.sort((a, b) => proximos.filter(x => x === b).length - proximos.filter(x => x === a).length || (a < b ? -1 : 1))[0];
+  $('#metasDias').textContent = maisUsado ? diasAte(maisUsado) : '–';
+  $('#metasDiasTxt').textContent = maisUsado ? `dias até ${maisUsado.slice(8)}/${maisUsado.slice(5, 7)}` : 'sem prazo definido';
   renderProxMeta();
   if(typeof renderConquistas === 'function') renderConquistas();
   if(typeof renderNotifications === 'function') renderNotifications();
+}
+/* Metas sem hábito ligado andam pelos botões + e −. */
+let passoSalvando = false;
+async function andarMeta(id, passo){
+  const m = metas.find(x => x.id === id); if(!m || passoSalvando) return;
+  const at = Math.min(m.alvo, Math.max(0, Math.round((m.at + passo) * 100) / 100)); if(at === m.at) return;
+  const concluidaEm = at >= m.alvo ? new Date().toISOString() : null;
+  passoSalvando = true;
+  const { error } = await supabase.from('goals').update({atual: at, concluida_em: concluidaEm}).eq('id', id);
+  if(error){ passoSalvando = false; toast('Não foi possível salvar o progresso da meta.'); return; }
+  m.at = at; m.concluidaEm = concluidaEm;
+  for(const cp of checkpointsDaMeta(id)){
+    const on = at >= Number(cp.valor); if(on === cp.atingido) continue;
+    const atingido_em = on ? new Date().toISOString() : null;
+    const r = await supabase.from('goal_checkpoints').update({atingido: on, atingido_em}).eq('id', cp.id);
+    if(!r.error) Object.assign(cp, {atingido: on, atingido_em});
+  }
+  passoSalvando = false;
+  renderGoals();
+  if(concluidaEm){ toast(`Meta concluída: ${m.nome}`); festa($('#goalCards .feita')); }
 }
 $('#goalCards').addEventListener('click', async e => {
   const editBtn = e.target.closest('[data-edit-goal]');
   if(editBtn){ openGoalModal(metas.find(m => m.id === editBtn.dataset.editGoal)); return; }
   const delBtn = e.target.closest('[data-delete-goal]');
   if(delBtn){ await excluirMeta(metas.find(m => m.id === delBtn.dataset.deleteGoal)); return; }
+  const passo = e.target.closest('[data-passo]');
+  if(passo){ await andarMeta(passo.dataset.meta, +passo.dataset.passo); return; }
   const cpBtn = e.target.closest('[data-toggle-cp]');
   if(cpBtn){ await alternarCheckpointManual(cpBtn.dataset.toggleCp, cpBtn.dataset.goalCp); return; }
 });
@@ -1526,12 +1722,14 @@ function openGoalModal(meta){
     $('#goalUnidade').value = meta.un;
     $('#goalEmoji').value = meta.em;
     $('#goalPrazo').value = meta.prazoISO || '';
+    $('#goalInicio').value = meta.inicio || '';
     checkpointsEditando = checkpointsDaMeta(meta.id).map(cp => ({id: cp.id, valor: Number(cp.valor), rotulo: cp.rotulo || ''}));
   } else {
     $('#goalModalTitle').textContent = 'Nova meta';
     $('#goalModalSubmit').textContent = 'Adicionar meta';
     $('#goalEmoji').value = '🎯';
     $('#goalAlvo').value = 10;
+    $('#goalInicio').value = hojeStr();
     checkpointsEditando = [];
   }
   renderCheckpointsEditor();
@@ -1539,7 +1737,7 @@ function openGoalModal(meta){
   $('#goalNome').focus();
 }
 function closeGoalModal(){ $('#goalModalOverlay').classList.remove('on'); metaEditando = null; }
-const METAS_BASE = 3;
+const METAS_BASE = 6;
 function limiteMetas(){
   return METAS_BASE + (contagemResgatesNoPeriodo('sis_metaextra', 'once') > 0 ? 1 : 0);
 }
@@ -1589,12 +1787,13 @@ $('#goalForm').addEventListener('submit', async e => {
     unidade: $('#goalUnidade').value.trim() || 'un.',
     emoji: $('#goalEmoji').value.trim() || '🎯',
     prazo: $('#goalPrazo').value || null,
+    inicio: $('#goalInicio').value || null,
   };
   if(metaEditando){
     submitBtn.disabled = true; submitBtn.textContent = 'Salvando…';
     const { error } = await supabase.from('goals').update(payload).eq('id', metaEditando.id);
     if(error){ submitBtn.disabled = false; submitBtn.textContent = 'Salvar alterações'; toast('Não foi possível salvar as alterações.'); return; }
-    Object.assign(metaEditando, {nome: payload.nome, desc: payload.descricao, alvo: payload.alvo, un: payload.unidade, em: payload.emoji, prazoISO: payload.prazo, prazo: payload.prazo ? new Date(payload.prazo+'T00:00:00').toLocaleDateString('pt-BR') : '—'});
+    Object.assign(metaEditando, {nome: payload.nome, desc: payload.descricao, alvo: payload.alvo, un: payload.unidade, em: payload.emoji, prazoISO: payload.prazo, inicio: payload.inicio, prazo: payload.prazo ? new Date(payload.prazo+'T00:00:00').toLocaleDateString('pt-BR') : '—'});
     await salvarCheckpoints(metaEditando.id);
     await recalcularMeta(metaEditando.id);
     submitBtn.disabled = false; submitBtn.textContent = 'Salvar alterações';
@@ -1657,7 +1856,7 @@ const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Ag
 let calMonth = new Date(); calMonth.setDate(1);
 
 function habitosAtivosEm(dataStr){
-  return habits.filter(h => h.createdAt <= dataStr);
+  return habits.filter(h => h.createdAt <= dataStr && (planejado(h, dataStr) || habitLogs.get(h.id)?.has(dataStr)));
 }
 function renderCalendar(){
   const ano = calMonth.getFullYear(), mes = calMonth.getMonth();
@@ -1889,7 +2088,7 @@ function renderRelatoriosAvancados(){
   const hoje = new Date();
   const porMes = Array.from({length:12}, (_, m) => {
     const logsDoMes = habitLogRows.filter(r => { const d = new Date(r.data+'T00:00:00'); return d.getFullYear() === hoje.getFullYear() && d.getMonth() === m; });
-    const habitXpMap = new Map(habits.map(h => [h.id, h.xp]));
+    const habitXpMap = new Map(todosHabitos().map(h => [h.id, h.xp]));
     return {concluidos: logsDoMes.length, xp: logsDoMes.reduce((s,r) => s + (habitXpMap.get(r.habit_id)||0), 0)};
   });
   const maxMes = Math.max(1, ...porMes.map(m => m.concluidos));
@@ -1966,7 +2165,11 @@ function sequenciaGeralAtual(){
   const dias = new Set([...habitLogRows.map(r => r.data), ...streakFreezes.map(f => f.data_coberta)]);
   const cursor = new Date(); let n = 0;
   if(!dias.has(dateStr(cursor))) cursor.setDate(cursor.getDate() - 1);
-  while(dias.has(dateStr(cursor))){ n++; cursor.setDate(cursor.getDate() - 1); }
+  const primeiro = [...dias].reduce((a, b) => a < b ? a : b, hojeStr());
+  for(; dateStr(cursor) >= primeiro; cursor.setDate(cursor.getDate() - 1)){
+    if(dias.has(dateStr(cursor))) n++;
+    else if(!diaDeFolga(dateStr(cursor))) break;
+  }
   return n;
 }
 /* Reúne, num único lugar, tudo que as missões precisam saber sobre o estado real do usuário. */
@@ -1976,8 +2179,8 @@ function construirContextoMissoes(){
   const diasSemanaStr = Array.from({length:7}, (_,i) => { const d = new Date(segunda); d.setDate(segunda.getDate()+i); return dateStr(d); });
   const logsHoje = habitLogRows.filter(r => r.data === hoje);
   const logsSemana = habitLogRows.filter(r => diasSemanaStr.includes(r.data));
-  const habitXpMap = new Map(habits.map(h => [h.id, h.xp]));
-  const habitCatMap = new Map(habits.map(h => [h.id, h.cat]));
+  const habitXpMap = new Map(todosHabitos().map(h => [h.id, h.xp]));
+  const habitCatMap = new Map(todosHabitos().map(h => [h.id, h.cat]));
 
   const concluidosHoje = habits.filter(h => h.done).length;
   const xpHoje = habits.filter(h => h.done).reduce((s,h) => s + h.xp, 0);
@@ -2006,7 +2209,9 @@ function construirContextoMissoes(){
   const sequenciaGeral = sequenciaGeralAtual();
 
   const totalHabitosCadastrados = habits.length;
-  const xpMaximoPossivelHoje = habits.reduce((s,h) => s + h.xp, 0);
+  const previstosHoje = habits.filter(h => planejado(h, hoje)), planejadosHoje = previstosHoje.length;
+  const xpMaximoPossivelHoje = previstosHoje.reduce((s,h) => s + h.xp, 0);
+  const planejadosSemana = habits.reduce((s,h) => s + h.dias.length, 0), xpMaximoSemana = habits.reduce((s,h) => s + h.xp * h.dias.length, 0);
 
   const semanaAnterior = new Date(segunda); semanaAnterior.setDate(semanaAnterior.getDate() - 7);
   const statsAnterior = statsSemana(semanaAnterior);
@@ -2014,7 +2219,8 @@ function construirContextoMissoes(){
   const ctx = {
     hoje, logsHoje, logsSemana, concluidosHoje, xpHoje, xpSemana, diasAtivosSemana, totalHabitosSemana,
     maxHabitosUmDia, diasComPeloMenos3, catHoje, diasComCategoriaSemana, sequenciaGeral, categoriasDistintasSemana,
-    totalHabitosCadastrados, xpMaximoPossivelHoje,
+    totalHabitosCadastrados, xpMaximoPossivelHoje, planejadosHoje, planejadosSemana, xpMaximoSemana, categoriasHoje: new Set(previstosHoje.map(h => h.cat)),
+    diasDaCategoria: cat => new Set(habits.filter(h => h.cat === cat).flatMap(h => h.dias)).size,
     xpSemanaAnteriorReal: statsAnterior.xp, totalHabitosSemanaAnteriorReal: statsAnterior.concluidos,
     antesDasHoras: h => logsHoje.some(r => new Date(r.created_at).getHours() < h),
     categoriasComHabito: new Set(habits.map(h => h.cat)),
@@ -2084,11 +2290,13 @@ document.addEventListener('click', async e => {
   if(!m || missionClaims.has(chave)) return;
   if(m.calcAt(construirContextoMissoes()) < m.alvo) return;
   b.disabled = true;
+  const origem = centro(b);
   const periodo = m._periodo || periodoDia();
   const { error } = await supabase.from('mission_claims').insert({mission_key: chave, period_key: periodo});
   if(error){ toast('Não foi possível resgatar — pode já ter sido resgatada.'); renderMissoes(); return; }
   missionClaims.add(chave);
   missionClaimRows.push({mission_key: chave, period_key: periodo});
+  moedasVoando(origem, m.moedas);
   coins += m.moedas; updateCoins(); syncCoins();
   renderMissoes();
   toast(`Missão resgatada, +${m.moedas} moedas`);
@@ -2117,6 +2325,7 @@ async function aplicarCongelamentoAutomatico(){
   const ontem = new Date(); ontem.setDate(ontem.getDate() - 1);
   const anteontem = new Date(); anteontem.setDate(anteontem.getDate() - 2);
   const dsOntem = dateStr(ontem), dsAnteontem = dateStr(anteontem);
+  if(diaDeFolga(dsOntem)) return;
   if(diasComAlgumHabito.has(dsOntem) || diasCobertos.has(dsOntem)) return; // ontem já tem hábito (ou já foi coberto)
   if(!(diasComAlgumHabito.has(dsAnteontem) || diasCobertos.has(dsAnteontem))) return; // não havia sequência ativa pra proteger
   const { error } = await supabase.from('streak_freezes').insert({data_coberta: dsOntem});
@@ -2239,7 +2448,7 @@ function renderShop(){
     `<div class="loja-cab"><h2>${c.nome}</h2><p>${c.desc}</p></div><div class="loja-grade">${loja.filter(it => it.categoria === c.nome).map(shopCardHTML).join('')}</div>`
   ).join('');
 }
-function updateCoins(){ const n = coins.toLocaleString('pt-BR'); $('#coinTop').textContent = $('#coinShop').textContent = n; $$('[data-moedas]').forEach(e => e.textContent = n); renderShop(); }
+function updateCoins(){ [$('#coinTop'), $('#coinShop'), ...$$('[data-moedas]')].forEach(e => contar(e, coins)); renderShop(); }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-buy]'); if(!b) return;
   const it = loja.find(x => x.chave === b.dataset.buy);
@@ -2363,15 +2572,18 @@ function garrafaSVG(id){
   return `<svg viewBox="0 0 160 300" class="garrafa" role="img" aria-label="Garrafa de água">
     <defs><clipPath id="${id}-c"><path d="${corpo}"/></clipPath>
       <linearGradient id="${id}-a" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#5FE3FF"/><stop offset=".5" stop-color="#1E9BFF"/><stop offset="1" stop-color="#6C4DFF"/></linearGradient>
+      <linearGradient id="${id}-j" gradientUnits="userSpaceOnUse" x1="0" y1="-34" x2="0" y2="60"><stop stop-color="#5FE3FF" stop-opacity="0"/><stop offset=".5" stop-color="#5FE3FF"/><stop offset="1" stop-color="#2FB4FF"/></linearGradient>
       <linearGradient id="${id}-t" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8B6BFF"/><stop offset="1" stop-color="#F0399B"/></linearGradient>
       <linearGradient id="${id}-v" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".55"/><stop offset=".22" stop-color="#fff" stop-opacity=".08"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".28"/></linearGradient></defs>
     <path d="${corpo}" fill="var(--garrafa-vidro)"/>
-    <g clip-path="url(#${id}-c)"><g class="garrafa-nivel"><g transform="translate(0 -8)"><path class="onda tras" d="${onda}" fill="#1E9BFF" opacity=".45"/><path class="onda" d="${onda}" fill="url(#${id}-a)"/></g>
-      <g class="bolhas" fill="#fff"><circle cx="58" cy="60" r="4"/><circle cx="92" cy="96" r="3"/><circle cx="76" cy="140" r="5"/></g></g></g>
+    <path class="jato" d="M80 -34V284" stroke="url(#${id}-j)"/>
+    <g clip-path="url(#${id}-c)"><g class="garrafa-nivel"><g transform="translate(0 -8)"><g class="agito"><path class="onda tras" d="${onda}" fill="#1E9BFF" opacity=".45"/><path class="onda" d="${onda}" fill="url(#${id}-a)"/></g></g>
+      <g class="bolhas" fill="#fff">${[[52,4,0],[96,3,-1.7],[74,5,-3.1],[112,2.5,-4.2],[62,3,-5.3]].map(([x,r,d]) => `<circle cx="${x}" cy="190" r="${r}" style="animation-delay:${d}s"/>`).join('')}</g>
+      <g class="respingo" fill="#7FE0FF">${[[-30,-34],[-17,-50],[-6,-38],[9,-54],[21,-42],[33,-30]].map(([x,y]) => `<circle cx="80" cy="2" r="4" style="--x:${x}px;--y:${y}px"/>`).join('')}</g></g></g>
     ${marcas}
     <path d="${corpo}" fill="url(#${id}-v)" stroke="var(--garrafa-linha)" stroke-width="3"/>
     <path d="M42 118V246" stroke="#fff" stroke-opacity=".6" stroke-width="6" stroke-linecap="round"/>
-    <rect x="52" y="12" width="56" height="34" rx="11" fill="url(#${id}-t)"/><path d="M64 20v18M76 20v18M88 20v18" stroke="#fff" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>
+    <g class="tampa"><rect x="52" y="12" width="56" height="34" rx="11" fill="url(#${id}-t)"/><path d="M66 20v18M80 20v18M94 20v18" stroke="#fff" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/></g>
   </svg>`;
 }
 const botoesGole = () => GOLES.map(ml => `<button type="button" class="btn" data-gole="${ml}" aria-label="Somar ${ml} ml">${ic('plus')}${ml} ml</button>`).join('');
@@ -2391,7 +2603,7 @@ function renderAgua(){
   const hoje = hojeStr(), meta = aguaMeta(), total = aguaDoDia(hoje), pc = Math.round(total / meta * 100), falta = meta - total;
   $$('.garrafa-nivel').forEach(g => g.style.transform = `translateY(${286 - 202 * Math.min(1, total / meta) + (total ? 0 : 14)}px)`);
   $$('.garrafa').forEach(g => g.setAttribute('aria-label', `Garrafa ${Math.min(100, pc)}% cheia`));
-  $$('[data-agua="total"]').forEach(e => e.textContent = litros(total));
+  $$('[data-agua="total"]').forEach(e => contar(e, total, litros));
   $$('[data-agua="meta"]').forEach(e => e.textContent = litros(meta));
   $$('[data-agua="pc"]').forEach(e => e.textContent = pc + '%');
   $$('[data-agua="frase"]').forEach(e => e.textContent = falta <= 0 ? 'Meta batida. Bom trabalho.' : total ? `Faltam ${litros(falta)} para a meta.` : 'Registre o primeiro copo do dia.');
@@ -2414,8 +2626,9 @@ async function beberAgua(ml){
   aguaSalvando = false;
   if(error){ toast('Não foi possível salvar. Verifique sua conexão.'); return; }
   aguaLogs.push(data);
-  renderAgua();
   const bateu = antes < aguaMeta() && antes + ml >= aguaMeta();
+  servirAgua(ml, bateu);
+  renderAgua();
   toast(bateu ? 'Meta de água batida!' : `+${ml} ml registrados`);
   const h = bateu && profile?.agua_habito_id && habits.find(x => x.id === profile.agua_habito_id);
   if(h && !h.done) await setHabitDone(h.id, true);
@@ -2881,6 +3094,7 @@ function renderFocusHeatmap(){
 }
 function renderFocusControles(){
   const emAndamento = !!focusTimer.sessionId;
+  $('.relogio').classList.toggle('rodando', emAndamento && focusTimer.rodando);
   $('#focusIniciar').style.display = emAndamento ? 'none' : '';
   $('#focusPausar').style.display = (emAndamento && focusTimer.rodando) ? '' : 'none';
   $('#focusContinuar').style.display = (emAndamento && !focusTimer.rodando) ? '' : 'none';
@@ -2946,7 +3160,7 @@ function renderFocusStatCards(){
 }
 function renderFocusSessoesHoje(){
   const hoje = hojeStr();
-  const nomeMap = new Map(habits.map(h => [h.id, `${esc(h.em)} ${esc(h.nome)}`]));
+  const nomeMap = new Map(todosHabitos().map(h => [h.id, `${esc(h.em)} ${esc(h.nome)}`]));
   const doDia = focusSessions.filter(s => s.data === hoje).sort((a,b) => (b.inicio||'').localeCompare(a.inicio||''));
   $('#focusSessoesHoje').innerHTML = !doDia.length
     ? '<p class="vazio">Nenhuma sessão hoje. Comece uma acima e ela aparece aqui.</p>'
@@ -3045,7 +3259,7 @@ function renderFocusAnalise(){
   let filtradas = focusSessions.filter(s => s.data >= ini && s.data <= fim);
   if(focusFiltroHabito !== 'todos') filtradas = filtradas.filter(s => s.habito_id === focusFiltroHabito);
 
-  const nomeMap = new Map(habits.map(h => [h.id, `${esc(h.em)} ${esc(h.nome)}`]));
+  const nomeMap = new Map(todosHabitos().map(h => [h.id, `${esc(h.em)} ${esc(h.nome)}`]));
   const porHabito = {};
   filtradas.forEach(s => { porHabito[s.habito_id] = (porHabito[s.habito_id]||0) + s.duracao_segundos; });
   const listaHabitos = Object.entries(porHabito).sort((a,b)=>b[1]-a[1]);
@@ -3115,7 +3329,7 @@ function renderFocusHistorico(){
   let filtradas = focusSessions.filter(s => s.data >= ini && s.data <= fim);
   if(focusFiltroHabito !== 'todos') filtradas = filtradas.filter(s => s.habito_id === focusFiltroHabito);
   filtradas = [...filtradas].sort((a,b) => (b.data+b.inicio).localeCompare(a.data+a.inicio));
-  const nomeMap = new Map(habits.map(h => [h.id, `${esc(h.em)} ${esc(h.nome)}`]));
+  const nomeMap = new Map(todosHabitos().map(h => [h.id, `${esc(h.em)} ${esc(h.nome)}`]));
   const LIMITE = 8;
   const mostrar = focusHistoricoExpandido ? filtradas : filtradas.slice(0, LIMITE);
   $('#focusHistoricoBody').innerHTML = !mostrar.length
@@ -3164,20 +3378,27 @@ $('#focusHeatmapPrev').addEventListener('click', () => { focusHeatmapCursor = ne
 $('#focusHeatmapNext').addEventListener('click', () => { focusHeatmapCursor = new Date(focusHeatmapCursor.getFullYear(), focusHeatmapCursor.getMonth()+1, 1); renderFocusHeatmap(); });
 $('#focusDescricao').addEventListener('input', e => { $('#focusDescCount').textContent = e.target.value.length; });
 /* ===================== PREFERÊNCIAS DESTE APARELHO ===================== */
-const PREFS_PADRAO = {sons:false, xp:true, anim:true};
+/* mov: null segue o sistema; ligar ou desligar em Ajustes vale acima dele. */
+const PREFS_PADRAO = {sons:false, xp:true, mov:null};
+const menosMovimento = matchMedia('(prefers-reduced-motion:reduce)');
 function lerPrefs(){ try{ return {...PREFS_PADRAO, ...JSON.parse(localStorage.getItem('nivora_prefs') || '{}')}; }catch{ return {...PREFS_PADRAO}; } }
 let prefs = lerPrefs();
+if(prefs.mov === null && prefs.anim === false) prefs.mov = false; // escolha feita antes de existir o mov
+menosMovimento.addEventListener('change', () => aplicarPrefs());
 function aplicarPrefs(){
+  const mov = prefs.mov ?? !menosMovimento.matches;
   document.body.classList.toggle('sem-xp', !prefs.xp);
-  document.body.classList.toggle('sem-anim', !prefs.anim);
-  $$('[data-pref]').forEach(b => b.setAttribute('aria-pressed', !!prefs[b.dataset.pref]));
+  document.body.classList.toggle('sem-anim', !mov);
+  document.body.classList.toggle('com-anim', mov);
+  $('#movTexto').textContent = prefs.mov === null && !mov ? 'Seu aparelho pede menos movimento. Ligue para ver mesmo assim.' : 'Desligue se preferir menos movimento.';
+  $$('[data-pref]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pref === 'mov' ? mov : !!prefs[b.dataset.pref]));
   let modo = 'auto'; try{ modo = localStorage.getItem('nivora_modo') || 'auto'; }catch{}
   $$('[data-modo-cor]').forEach(b => { const on = b.dataset.modoCor === modo; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
 }
 document.addEventListener('click', e => {
   const p = e.target.closest('[data-pref]');
   if(p){
-    prefs[p.dataset.pref] = !prefs[p.dataset.pref];
+    prefs[p.dataset.pref] = p.getAttribute('aria-pressed') !== 'true';
     try{ localStorage.setItem('nivora_prefs', JSON.stringify(prefs)); }catch{}
     aplicarPrefs();
     if(p.dataset.pref === 'sons' && prefs.sons) tocarSom();
@@ -3212,9 +3433,9 @@ $('#exportarRelatorio').addEventListener('click', () => {
   toast('Relatório baixado.');
 });
 $('#exportarDados').addEventListener('click', () => {
-  const nome = id => habits.find(h => h.id === id)?.nome || 'Removido';
+  const nome = id => todosHabitos().find(h => h.id === id)?.nome || 'Removido';
   baixarCSV(`nivora-dados-${hojeStr()}.csv`, [['Tipo','Data','Nome','Valor','Detalhe'],
-    ...habits.map(h => ['Hábito', h.createdAt, h.nome, h.xp, h.cat]),
+    ...todosHabitos().map(h => ['Hábito', h.createdAt, h.nome, h.xp, h.cat]),
     ...habitLogRows.map(r => ['Conclusão', r.data, nome(r.habit_id), 1, '']),
     ...metas.map(m => ['Meta', m.prazoISO || '', m.nome, m.at, `alvo ${m.alvo} ${m.un}`]),
     ...focusSessions.map(s => ['Foco (segundos)', s.data, nome(s.habito_id), s.duracao_segundos, s.descricao || '']),
@@ -3259,7 +3480,7 @@ document.addEventListener('click', e => { if(e.target.closest('[data-novo-habito
 async function loadHabits(){
   const { data, error } = await supabase.from('habits').select('*').order('created_at');
   if(error){ toast('Não foi possível carregar os hábitos do Supabase.'); return; }
-  habits = data.map(rowToHabit);
+  habits = data.map(rowToHabit); habitosPausados = []; separarPausados();
   renderHabits(); renderHabitCards(); renderResumo();
   await loadStreakFreezes(); // precisa estar pronto antes do primeiro cálculo de sequência em loadHabitLogs()
   await loadHabitLogs();
