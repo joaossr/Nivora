@@ -7,8 +7,11 @@
 <meta name="theme-color" content="#0B0A12" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F5F5F9" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" id="linkIcone" href="/icones/vidro-iphone.png">
+<link rel="manifest" id="linkManifesto" href="/icones/vidro.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NIVORA">
+<script src="/app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
@@ -26,7 +29,7 @@
 <link rel="stylesheet" href="/estilo.css">
 </head>
 <body data-page="hoje">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1 12.500H4zM8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9M10 20h4"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.500 5 13.500h6l-1 8 8-11h-6z"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6.500h16V20H4zM8 3.500v5M16 3.500v5M4 11h16"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><path d="M12 20.500a8.500 8.500 0 1 0 0-17 8.500 8.500 0 0 0 0 17M12 8l3.200 4L12 16l-3.200-4z"/></symbol><symbol id="i-down2" viewBox="0 0 24 24"><path d="M12 4v11M7 10.500l5 5 5-5M4.500 20h15"/></symbol><symbol id="i-exp" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 5c4-2.500 8 2.500 12 0v9c-4 2.500-8-2.500-12 0"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.900 4 6.500 2 1.600 3 3.500 3 5.500a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.500 2.500 0 0 0 2.500 2.500z"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M9 19.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7S8 7 8 4.8C8 2.6 12 3 12 7m0 0s4 0 4-2.2C16 2.6 12 3 12 7"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v9.500H6zM8.500 11V7.500a3.500 3.500 0 0 1 7 0V11"/></symbol><symbol id="i-medal" viewBox="0 0 24 24"><path d="M12 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12M8.500 10 5.500 3h4L12 8.500 14.500 3h4l-3 7"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3.500h14v17H5zM8.500 8h7M8.500 12h7M8.500 16h4"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19zM14 6.500l3.500 3.500"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l12.500-7.500z"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 11V9.500A3.500 3.500 0 0 1 7.500 6H20M17 3l3 3-3 3M20 13v1.500a3.500 3.500 0 0 1-3.500 3.500H4M7 21l-3-3 3-3"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14m9 2-4-4"/></symbol><symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500 12 7l2.500-2.500M9.500 19.500 12 17l2.500 2.500"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 16.500a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18m0-4.500a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9M12 12h.01"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><path d="M12 9v4.5l2.5 2M9.5 2.5h5M12 21.5a8 8 0 1 0 0-16 8 8 0 0 0 0 16"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.500 7h15M9.500 7V4h5v3M6.500 7l1 13.500h9l1-13.500"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4.500 20.500c.7-4 3.700-6 7.500-6s6.800 2 7.500 6"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1 12.500H4zM8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9M10 20h4"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.500 5 13.500h6l-1 8 8-11h-6z"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6.500h16V20H4zM8 3.500v5M16 3.500v5M4 11h16"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><path d="M12 20.500a8.500 8.500 0 1 0 0-17 8.500 8.500 0 0 0 0 17M12 8l3.200 4L12 16l-3.200-4z"/></symbol><symbol id="i-down2" viewBox="0 0 24 24"><path d="M12 4v11M7 10.500l5 5 5-5M4.500 20h15"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6.500 6.700 6.500 11.200a6.500 6.500 0 0 1-13 0C5.500 9.700 12 3 12 3"/></symbol><symbol id="i-exp" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 5c4-2.500 8 2.500 12 0v9c-4 2.500-8-2.500-12 0"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.900 4 6.500 2 1.600 3 3.500 3 5.500a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.500 2.500 0 0 0 2.500 2.500z"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M9 19.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7S8 7 8 4.8C8 2.6 12 3 12 7m0 0s4 0 4-2.2C16 2.6 12 3 12 7"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v9.500H6zM8.500 11V7.500a3.500 3.500 0 0 1 7 0V11"/></symbol><symbol id="i-medal" viewBox="0 0 24 24"><path d="M12 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12M8.500 10 5.500 3h4L12 8.500 14.500 3h4l-3 7"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3.500h14v17H5zM8.500 8h7M8.500 12h7M8.500 16h4"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19zM14 6.500l3.500 3.500"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l12.500-7.500z"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 11V9.500A3.500 3.500 0 0 1 7.500 6H20M17 3l3 3-3 3M20 13v1.500a3.500 3.500 0 0 1-3.500 3.500H4M7 21l-3-3 3-3"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14m9 2-4-4"/></symbol><symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500 12 7l2.500-2.500M9.500 19.500 12 17l2.500 2.500"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 16.500a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18m0-4.500a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9M12 12h.01"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><path d="M12 9v4.5l2.5 2M9.5 2.5h5M12 21.5a8 8 0 1 0 0-16 8 8 0 0 0 0 16"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.500 7h15M9.500 7V4h5v3M6.500 7l1 13.500h9l1-13.500"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4.500 20.500c.7-4 3.700-6 7.500-6s6.800 2 7.500 6"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
 <div class="fundo" aria-hidden="true"></div>
 <div class="shell">
   <aside class="sidebar vidro" id="sidebar">
@@ -78,6 +81,7 @@
         </section>
         <div class="pilha">
           <section class="card focar escuro"><div class="vidro lin"><div class="cresce"><b id="focoAtalhoNome">Sessão de foco</b><p class="s" id="focoAtalhoInfo">25 minutos</p></div><a href="#foco" data-page="foco" class="btn primary" style="width:44px;padding:0" aria-label="Abrir foco"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></a></div></section>
+          <section class="card pad agua-card"><div id="garrafaHoje"></div><div class="cresce"><div class="card-h"><h3>Água</h3><a href="#agua" data-page="agua" class="link">Ver mais</a></div><p class="agua-n num"><b data-agua="total">0 ml</b> de <span data-agua="meta">2 L</span></p><p class="m s" data-agua="frase"></p><div class="goles" id="golesHoje"></div></div></section>
           <section class="card pad"><div class="card-h" style="margin-bottom:2px"><h3>Missões de hoje</h3><a href="#missoes" data-page="missoes" class="link">Ver todas</a></div><div id="missoesHoje"></div></section>
           <section class="card pad"><div class="card-h"><h3>Próxima meta</h3><a href="#metas" data-page="metas" class="link">Ver metas</a></div><div class="goal" id="proxMetaCard"></div></section>
           <section class="card pad xp-ui nivel-card"><div class="lin"><b id="progLevel">Nível 1</b><span class="m s num cresce" style="text-align:right"><span id="lvlXp">0</span> / 150 XP</span></div><div class="bar" style="margin:10px 0"><i id="lvlBar" style="width:0"></i></div><p class="m s num"><span id="totalXp">0</span> XP no total</p></section>
@@ -204,6 +208,17 @@
       </div>
     </section>
 
+    <!-- ÁGUA -->
+    <section class="page" id="page-agua">
+      <div class="cols c2" style="align-items:start">
+        <section class="card pad agua-grande"><div id="garrafaAgua"></div><div class="cresce"><p class="m s">Hoje</p><p class="agua-n grande num"><b data-agua="total">0 ml</b></p><p class="num"><b data-agua="pc">0%</b> da meta de <span data-agua="meta">2 L</span></p><p class="m s" data-agua="frase" style="margin-top:4px"></p></div><div class="agua-acoes"><div class="goles" id="golesAgua"></div><div class="goles"><button type="button" class="btn primary" data-agua-config><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>Mudar meta</button><button type="button" class="btn" id="aguaDesfazer">Desfazer último</button></div></div></section>
+        <div class="pilha">
+          <section class="card pad"><div class="card-h"><h3>Últimos 7 dias</h3></div><div class="agua-semana" id="aguaSemana"></div><p class="m s" id="aguaMedia" style="margin-top:10px"></p></section>
+          <section class="card pad"><div class="card-h"><h3>Registros de hoje</h3><a href="#configuracoes" data-page="configuracoes" class="link">Lembretes</a></div><div id="aguaRegistros"></div></section>
+        </div>
+      </div>
+    </section>
+
     <!-- LOJA -->
     <section class="page" id="page-loja">
       <section class="guardado escuro"><div><p>Você tem</p><div class="n num"><span id="coinShop">0</span></div><p>moedas</p></div><div class="vidro"><b id="lojaRegraTitulo"></b><p class="s" id="lojaRegra"></p></div></section>
@@ -220,6 +235,19 @@
             <div class="srow"><div class="txt"><strong>Sons ao concluir</strong><p>Um toque curto a cada hábito marcado.</p></div><button class="sw" data-pref="sons" aria-pressed="false" aria-label="Sons ao concluir"></button></div>
             <div class="srow"><div class="txt"><strong>Mostrar XP e níveis</strong><p>Desligue para uma visão mais simples.</p></div><button class="sw" data-pref="xp" aria-pressed="true" aria-label="Mostrar XP e níveis"></button></div>
             <div class="srow"><div class="txt"><strong>Animações</strong><p>Desligue se preferir menos movimento.</p></div><button class="sw" data-pref="anim" aria-pressed="true" aria-label="Animações"></button></div>
+          </section>
+          <section class="card pad"><div class="card-h"><h3>Notificações</h3></div>
+            <div class="srow"><div class="txt"><strong>Notificações neste aparelho</strong><p id="pushTexto"></p></div><button class="sw" id="swPush" aria-pressed="false" aria-label="Notificações neste aparelho"></button></div>
+            <div id="lembreteOpcoes" style="display:none">
+              <div class="srow"><div class="txt"><strong>Beber água</strong><p>Para quando você bate a meta do dia.</p></div><button class="sw" data-lembrete="agua" aria-label="Lembrete de água"></button></div>
+              <div class="lembrete-h"><label>Das <input type="time" data-lembrete-campo="agua_de" aria-label="Início dos lembretes de água"></label><label>às <input type="time" data-lembrete-campo="agua_ate" aria-label="Fim dos lembretes de água"></label><label>a cada <select data-lembrete-campo="agua_intervalo_min" aria-label="Intervalo"><option value="60">1 hora</option><option value="90">1h30</option><option value="120">2 horas</option><option value="180">3 horas</option></select></label></div>
+              <div class="srow"><div class="txt"><strong>Hábitos pendentes</strong><p>Avisa se ainda faltar algum.</p></div><input type="time" data-lembrete-campo="habitos_hora" aria-label="Horário do lembrete de hábitos"><button class="sw" data-lembrete="habitos" aria-label="Lembrete de hábitos"></button></div>
+              <div class="srow"><div class="txt"><strong>Sequência em risco</strong><p>Às 21h30, só se nada foi marcado no dia.</p></div><button class="sw" data-lembrete="sequencia" aria-label="Lembrete de sequência"></button></div>
+            </div>
+          </section>
+          <section class="card pad" id="appCard"><div class="card-h"><h3>App no celular e no computador</h3></div>
+            <div class="app-topo"><img id="appIcone" src="/icones/vidro-192.png" alt="Ícone escolhido" width="84" height="84"><div><strong id="appTitulo">Instale o NIVORA</strong><p id="appTexto"></p><button class="btn primary" id="appInstalar"><svg class="i" aria-hidden="true"><use href="#i-down2"/></svg>Instalar app</button></div></div>
+            <div class="srow" style="display:block"><strong>Ícone do app</strong><p id="iconeAjuda" style="margin-bottom:12px"></p><div class="escolhas icones" id="iconeGrid"></div></div>
           </section>
         </div>
         <div class="pilha">
@@ -244,6 +272,17 @@
 <div class="toast vidro" id="toast" role="status" aria-live="polite"></div>
 
 <div class="modal-overlay" id="buscaOverlay"><div class="vidro modal" role="dialog" aria-modal="true" aria-label="Buscar ou criar"><input type="text" id="buscaInput" placeholder="Buscar hábito, meta ou tela" autocomplete="off" aria-label="Buscar"><div id="buscaLista" style="margin-top:12px"></div></div></div>
+
+<div class="modal-overlay" id="aguaOverlay"><div class="vidro modal" role="dialog" aria-modal="true" aria-labelledby="aguaModalTitulo">
+  <h3 id="aguaModalTitulo">Sua meta de água</h3>
+  <form id="aguaForm">
+    <div class="field"><label for="aguaMetaInput" id="aguaMetaLabel">Meta por dia, em ml</label><input type="number" id="aguaMetaInput" inputmode="numeric" step="1" required></div>
+    <div id="aguaMetaCampos"><div class="goles" style="margin:0 0 16px"><button type="button" class="btn" data-meta-ml="1500">1,5 L</button><button type="button" class="btn" data-meta-ml="2000">2 L</button><button type="button" class="btn" data-meta-ml="2500">2,5 L</button><button type="button" class="btn" data-meta-ml="3000">3 L</button></div>
+    <div class="field"><label for="aguaHabito">Marcar um hábito ao bater a meta</label><select id="aguaHabito"></select></div></div>
+    <div class="modal-actions"><button type="button" class="btn" id="aguaCancelar">Cancelar</button><button type="submit" class="btn primary">Salvar</button></div>
+  </form></div></div>
+
+<div class="modal-overlay" id="instalarOverlay"><div class="vidro modal" role="dialog" aria-modal="true" aria-labelledby="instalarTitulo"><h3 id="instalarTitulo">Instalar o NIVORA</h3><ol class="passos" id="instalarPassos"></ol><div class="modal-actions"><button type="button" class="btn primary" id="instalarFechar">Entendi</button></div></div></div>
 
 <div class="modal-overlay" id="habitModalOverlay"><div class="vidro modal" role="dialog" aria-modal="true" aria-labelledby="habitModalTitle">
   <h3 id="habitModalTitle">Novo hábito</h3>
@@ -308,6 +347,7 @@ async function loadProfile(){
   renderResumo();
   updateCoins();
   aplicarEstatisticasHabitos();
+  renderAgua();
   if($('#swResumoSemanal')) $('#swResumoSemanal').setAttribute('aria-pressed', !!profile?.resumo_semanal_email);
   if(typeof renderAvatarPicker === 'function') renderAvatarPicker();
   if(typeof renderTemaPicker === 'function') renderTemaPicker();
@@ -350,6 +390,7 @@ async function adjustXp(delta){
 }
 $('#logout').addEventListener('click', async e => {
   e.preventDefault();
+  await desligarPush(); // este aparelho para de receber avisos desta conta
   await supabase.auth.signOut();
   location.href = 'login.html';
 });
@@ -971,6 +1012,7 @@ const titulos = {
   hoje:['Olá', ''],
   habitos:['Rotina','O que você escolheu repetir.'],
   metas:['Rotina','Onde você quer chegar.'],
+  agua:['Rotina','Quanto você já bebeu hoje.'],
   foco:['Foco','Uma coisa por vez, com o tempo registrado sozinho.'],
   estatisticas:['Progresso','Como sua constância evoluiu.'],
   calendario:['Progresso','Seu histórico dia a dia.'],
@@ -982,10 +1024,10 @@ const titulos = {
 };
 /* Cinco seções; as que têm mais de uma tela mostram as irmãs em abas logo abaixo do título. */
 const SECOES = {
-  hoje:['hoje'], rotina:['habitos','metas'], foco:['foco'],
+  hoje:['hoje'], rotina:['habitos','metas','agua'], foco:['foco'],
   progresso:['estatisticas','calendario','relatorios','conquistas'], premios:['missoes','loja'], ajustes:['configuracoes'],
 };
-const ROTULO_ABA = {habitos:'Hábitos', metas:'Metas', estatisticas:'Visão geral', calendario:'Calendário', relatorios:'Revisão semanal', conquistas:'Conquistas', missoes:'Missões', loja:'Loja'};
+const ROTULO_ABA = {habitos:'Hábitos', metas:'Metas', agua:'Água', estatisticas:'Visão geral', calendario:'Calendário', relatorios:'Revisão semanal', conquistas:'Conquistas', missoes:'Missões', loja:'Loja'};
 function go(page){
   if(!titulos[page]) page = 'hoje';
   const secao = Object.keys(SECOES).find(s => SECOES[s].includes(page));
@@ -1583,6 +1625,8 @@ function gerarNotificacoes(){
   if(prontas) lista.push({ic:'gift', titulo: prontas === 1 ? 'Uma missão pronta para resgatar' : `${prontas} missões prontas para resgatar`, desc:'Pegue suas moedas em Prêmios.', ir:'missoes', pendente:true});
   if(!feitosHoje && seq > 0) lista.push({ic:'flame', titulo:'Sua sequência está em risco', desc:`Você tem ${seq} dia${seq>1?'s':''} seguidos. Marque um hábito hoje.`, ir:'hoje', pendente:true});
   else if(!feitosHoje) lista.push({ic:'check', titulo:'Nenhum hábito concluído hoje', desc:'Marque pelo menos um para começar.', ir:'hoje', pendente:true});
+  const bebido = aguaDoDia(hojeStr());
+  if(bebido && bebido < aguaMeta()) lista.push({ic:'drop', titulo:'Continue bebendo água', desc:`Faltam ${litros(aguaMeta() - bebido)} para a meta de hoje.`, ir:'agua'});
   const meta = metas.find(m => m.at < m.alvo);
   if(meta) lista.push({ic:'target', titulo:meta.nome, desc:`Faltam ${formatNum(meta.alvo - meta.at)} ${meta.un} para concluir.`, ir:'metas'});
   if(!lista.length) lista.push({ic:'check', titulo:'Tudo em dia', desc:'Nada pendente por aqui.', ir:'hoje'});
@@ -2304,6 +2348,236 @@ $('#avatarGrid').addEventListener('click', async e => {
   toast(slug ? 'Avatar atualizado.' : 'Voltou a usar foto/iniciais.');
 });
 
+/* ===================== ÁGUA ===================== */
+let aguaLogs = [];
+const GOLES = [200, 300, 500];
+const litros = ml => ml >= 1000 ? `${(ml/1000).toLocaleString('pt-BR', {maximumFractionDigits:2})} L` : `${ml} ml`;
+const aguaMeta = () => profile?.agua_meta_ml || 2000;
+const aguaDoDia = data => aguaLogs.reduce((s, r) => r.data === data ? s + r.ml : s, 0);
+
+/* Garrafa desenhada em SVG: o nível sobe de y=286 (vazia) até y=84 (meta batida). */
+function garrafaSVG(id){
+  const corpo = 'M60 44H100V58C100 76 132 80 132 112V258Q132 288 102 288H58Q28 288 28 258V112C28 80 60 76 60 58Z';
+  const onda = 'M0 8Q20 0 40 8T80 8T120 8T160 8T200 8T240 8T280 8T320 8V260H0Z';
+  const marcas = [25,50,75].map(p => { const y = 286 - 202*p/100; return `<path d="M108 ${y}h18" stroke="var(--garrafa-linha)" stroke-width="2.5" stroke-linecap="round"/><text x="102" y="${y+4}" text-anchor="end" class="garrafa-marca">${p}%</text>`; }).join('');
+  return `<svg viewBox="0 0 160 300" class="garrafa" role="img" aria-label="Garrafa de água">
+    <defs><clipPath id="${id}-c"><path d="${corpo}"/></clipPath>
+      <linearGradient id="${id}-a" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#5FE3FF"/><stop offset=".5" stop-color="#1E9BFF"/><stop offset="1" stop-color="#6C4DFF"/></linearGradient>
+      <linearGradient id="${id}-t" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8B6BFF"/><stop offset="1" stop-color="#F0399B"/></linearGradient>
+      <linearGradient id="${id}-v" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".55"/><stop offset=".22" stop-color="#fff" stop-opacity=".08"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".28"/></linearGradient></defs>
+    <path d="${corpo}" fill="var(--garrafa-vidro)"/>
+    <g clip-path="url(#${id}-c)"><g class="garrafa-nivel"><g transform="translate(0 -8)"><path class="onda tras" d="${onda}" fill="#1E9BFF" opacity=".45"/><path class="onda" d="${onda}" fill="url(#${id}-a)"/></g>
+      <g class="bolhas" fill="#fff"><circle cx="58" cy="60" r="4"/><circle cx="92" cy="96" r="3"/><circle cx="76" cy="140" r="5"/></g></g></g>
+    ${marcas}
+    <path d="${corpo}" fill="url(#${id}-v)" stroke="var(--garrafa-linha)" stroke-width="3"/>
+    <path d="M42 118V246" stroke="#fff" stroke-opacity=".6" stroke-width="6" stroke-linecap="round"/>
+    <rect x="52" y="12" width="56" height="34" rx="11" fill="url(#${id}-t)"/><path d="M64 20v18M76 20v18M88 20v18" stroke="#fff" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>
+  </svg>`;
+}
+const botoesGole = () => GOLES.map(ml => `<button type="button" class="btn" data-gole="${ml}" aria-label="Somar ${ml} ml">${ic('plus')}${ml} ml</button>`).join('');
+$('#garrafaHoje').innerHTML = garrafaSVG('gh');
+$('#garrafaAgua').innerHTML = garrafaSVG('ga');
+$('#golesHoje').innerHTML = botoesGole();
+$('#golesAgua').innerHTML = botoesGole() + '<button type="button" class="btn" data-gole="outro">Outro valor</button>';
+
+async function loadAgua(){
+  const desde = new Date(); desde.setDate(desde.getDate() - 30);
+  const { data, error } = await buscarTudo(() => supabase.from('water_logs').select('id, data, ml, created_at').gte('data', dateStr(desde)).order('created_at').order('id'));
+  if(error){ toast('Não foi possível carregar a água.'); return; }
+  aguaLogs = data;
+  renderAgua();
+}
+function renderAgua(){
+  const hoje = hojeStr(), meta = aguaMeta(), total = aguaDoDia(hoje), pc = Math.round(total / meta * 100), falta = meta - total;
+  $$('.garrafa-nivel').forEach(g => g.style.transform = `translateY(${286 - 202 * Math.min(1, total / meta) + (total ? 0 : 14)}px)`);
+  $$('.garrafa').forEach(g => g.setAttribute('aria-label', `Garrafa ${Math.min(100, pc)}% cheia`));
+  $$('[data-agua="total"]').forEach(e => e.textContent = litros(total));
+  $$('[data-agua="meta"]').forEach(e => e.textContent = litros(meta));
+  $$('[data-agua="pc"]').forEach(e => e.textContent = pc + '%');
+  $$('[data-agua="frase"]').forEach(e => e.textContent = falta <= 0 ? 'Meta batida. Bom trabalho.' : total ? `Faltam ${litros(falta)} para a meta.` : 'Registre o primeiro copo do dia.');
+  const doDia = aguaLogs.filter(r => r.data === hoje).slice().reverse();
+  $('#aguaDesfazer').style.display = doDia.length ? '' : 'none';
+  $('#aguaRegistros').innerHTML = doDia.map(r => `<div class="srow"><div class="txt"><strong class="num">${litros(r.ml)}</strong></div><span class="m s num">${new Date(r.created_at).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'})}</span><button type="button" class="btn ico-p" data-agua-apagar="${esc(r.id)}" aria-label="Apagar ${r.ml} ml">${ic('trash')}</button></div>`).join('') || '<p class="vazio">Nada registrado hoje.</p>';
+  const dias = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return {d, ml: aguaDoDia(dateStr(d))}; });
+  const topo = Math.max(meta, ...dias.map(x => x.ml));
+  $('#aguaSemana').innerHTML = `<i class="agua-meta" style="bottom:calc(24px + (100% - 48px) * ${meta/topo})"><span>meta</span></i>` + dias.map((x, i) => `<div class="agua-dia" title="${litros(x.ml)}"><small class="num">${x.ml ? (x.ml/1000).toLocaleString('pt-BR', {maximumFractionDigits:1}) : ''}</small><div><b style="height:${x.ml/topo*100}%" class="${x.ml >= meta ? 'ok' : ''}"></b></div><span>${i === 6 ? 'Hoje' : DIAS_ABREV[x.d.getDay()]}</span></div>`).join('');
+  const comAgua = dias.filter(x => x.ml);
+  $('#aguaMedia').textContent = comAgua.length ? `Média de ${litros(Math.round(comAgua.reduce((s,x) => s + x.ml, 0) / comAgua.length))} nos dias com registro` : 'Sem registros nesta semana';
+  renderNotifications();
+}
+let aguaSalvando = false;
+async function beberAgua(ml){
+  if(aguaSalvando) return;
+  aguaSalvando = true;
+  const hoje = hojeStr(), antes = aguaDoDia(hoje);
+  const { data, error } = await supabase.from('water_logs').insert({data: hoje, ml}).select('id, data, ml, created_at').single();
+  aguaSalvando = false;
+  if(error){ toast('Não foi possível salvar. Verifique sua conexão.'); return; }
+  aguaLogs.push(data);
+  renderAgua();
+  const bateu = antes < aguaMeta() && antes + ml >= aguaMeta();
+  toast(bateu ? 'Meta de água batida!' : `+${ml} ml registrados`);
+  const h = bateu && profile?.agua_habito_id && habits.find(x => x.id === profile.agua_habito_id);
+  if(h && !h.done) await setHabitDone(h.id, true);
+}
+async function apagarAgua(id){
+  const { error } = await supabase.from('water_logs').delete().eq('id', id);
+  if(error){ toast('Não foi possível apagar.'); return; }
+  aguaLogs = aguaLogs.filter(r => r.id !== id);
+  renderAgua();
+}
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-gole]');
+  if(g) return g.dataset.gole === 'outro' ? abrirAguaModal('outro') : beberAgua(+g.dataset.gole);
+  const x = e.target.closest('[data-agua-apagar]'); if(x) return apagarAgua(x.dataset.aguaApagar);
+  if(e.target.closest('[data-agua-config]')) return abrirAguaModal('meta');
+  const p = e.target.closest('[data-meta-ml]'); if(p){ $('#aguaMetaInput').value = p.dataset.metaMl; }
+});
+$('#aguaDesfazer').addEventListener('click', () => { const u = aguaLogs.filter(r => r.data === hojeStr()).pop(); if(u) apagarAgua(u.id); });
+let aguaModo = 'meta';
+function abrirAguaModal(modo){
+  aguaModo = modo;
+  $('#aguaModalTitulo').textContent = modo === 'meta' ? 'Sua meta de água' : 'Quanto você bebeu?';
+  $('#aguaMetaCampos').style.display = modo === 'meta' ? '' : 'none';
+  $('#aguaMetaLabel').textContent = modo === 'meta' ? 'Meta por dia, em ml' : 'Quantidade, em ml';
+  const inp = $('#aguaMetaInput');
+  inp.min = modo === 'meta' ? 250 : 1; inp.max = modo === 'meta' ? 10000 : 5000; inp.value = modo === 'meta' ? aguaMeta() : 250;
+  const sugerido = profile?.agua_habito_id || '';
+  $('#aguaHabito').innerHTML = '<option value="">Nenhum</option>' + habits.map(h => `<option value="${esc(h.id)}" ${h.id === sugerido ? 'selected' : ''}>${esc(h.em)} ${esc(h.nome)}</option>`).join('');
+  $('#aguaOverlay').classList.add('on'); inp.focus(); inp.select();
+}
+const fecharAguaModal = () => $('#aguaOverlay').classList.remove('on');
+$('#aguaCancelar').addEventListener('click', fecharAguaModal);
+$('#aguaOverlay').addEventListener('click', e => { if(e.target.id === 'aguaOverlay') fecharAguaModal(); });
+$('#aguaForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const ml = Math.round(+$('#aguaMetaInput').value);
+  if(aguaModo === 'outro'){ fecharAguaModal(); return beberAgua(ml); }
+  const dados = {agua_meta_ml: ml, agua_habito_id: $('#aguaHabito').value || null};
+  const { error } = await supabase.from('profiles').update(dados).eq('id', currentUser.id);
+  if(error){ toast('Não foi possível salvar a meta.'); return; }
+  Object.assign(profile, dados);
+  fecharAguaModal(); renderAgua(); toast(`Meta de ${litros(ml)} por dia.`);
+});
+
+/* ===================== LEMBRETES (NOTIFICAÇÕES NO APARELHO) ===================== */
+const CHAVE_PUSH = 'BJRHK0m60kv6DQNP4iwaHoYmHdVlT-_0WlU9niWhJoKcn6hJKjkdh-ukK6wu8WS2r6U0u3I5Cq_ZGu0yzI6QW-4';
+const LEMBRETES_PADRAO = {agua:true, agua_de:'08:00', agua_ate:'22:00', agua_intervalo_min:120, habitos:true, habitos_hora:'19:00', sequencia:true};
+let lembretes = null, inscricao = null;
+const pushExiste = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+async function loadLembretes(){
+  const { data } = await supabase.from('lembretes').select('*').eq('user_id', currentUser.id).maybeSingle();
+  lembretes = {...LEMBRETES_PADRAO, ...(data || {})};
+  const reg = pushExiste && await navigator.serviceWorker.getRegistration();
+  inscricao = reg && Notification.permission === 'granted' ? await reg.pushManager.getSubscription() : null;
+  if(inscricao) await salvarInscricao(); // o navegador pode trocar o endereço sozinho
+  renderLembretes();
+}
+async function salvarInscricao(){
+  const j = inscricao.toJSON();
+  const { error } = await supabase.from('push_subscriptions').upsert({user_id: currentUser.id, endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth}, {onConflict:'user_id,endpoint'});
+  return !error;
+}
+async function salvarLembretes(){
+  const c = {user_id: currentUser.id, fuso: Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Bahia'};
+  Object.keys(LEMBRETES_PADRAO).forEach(k => c[k] = lembretes[k]);
+  const { error } = await supabase.from('lembretes').upsert(c, {onConflict:'user_id'});
+  if(error) toast('Não foi possível salvar os lembretes.');
+  return !error;
+}
+function renderLembretes(){
+  if(!lembretes) return;
+  const ligado = !!inscricao, bloqueado = pushExiste && Notification.permission === 'denied';
+  $('#swPush').setAttribute('aria-pressed', ligado);
+  $('#pushTexto').textContent = ehIOS && !window.nivoraApp.instalado ? 'No iPhone, instale o app na tela de início e ligue por lá.'
+    : !pushExiste ? 'Este navegador não aceita notificações.'
+    : bloqueado ? 'Bloqueadas no navegador. Libere nas permissões do site.'
+    : ligado ? 'Ligadas neste aparelho, mesmo com o app fechado.' : 'Receba lembretes mesmo com o app fechado.';
+  $('#lembreteOpcoes').style.display = ligado ? '' : 'none';
+  $$('[data-lembrete]').forEach(b => b.setAttribute('aria-pressed', !!lembretes[b.dataset.lembrete]));
+  $$('[data-lembrete-campo]').forEach(i => { i.value = String(lembretes[i.dataset.lembreteCampo]).slice(0, 5); });
+}
+async function ligarPush(){
+  if(ehIOS && !window.nivoraApp.instalado){ $('#appInstalar').click(); return; }
+  if(!pushExiste){ toast('Este navegador não aceita notificações.'); return; }
+  if(await Notification.requestPermission() !== 'granted'){ renderLembretes(); toast('As notificações não foram permitidas.'); return; }
+  const reg = await navigator.serviceWorker.getRegistration();
+  if(!reg){ toast('Recarregue a página e tente de novo.'); return; }
+  try{
+    await navigator.serviceWorker.ready;
+    const bin = atob(CHAVE_PUSH.replace(/-/g,'+').replace(/_/g,'/'));
+    inscricao = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey: Uint8Array.from(bin, c => c.charCodeAt(0))});
+  }catch(err){ toast('O navegador não conseguiu ligar as notificações.'); return; }
+  if(!await salvarLembretes() || !await salvarInscricao()){ await inscricao.unsubscribe(); inscricao = null; renderLembretes(); toast('Não foi possível ligar as notificações.'); return; }
+  renderLembretes();
+  reg.showNotification('Notificações ligadas', {body:'É assim que os lembretes do NIVORA vão aparecer.', icon:'/icones/vidro-192.png', badge:'/icones/selo.png', tag:'teste', data:{url:'/#configuracoes'}});
+}
+async function desligarPush(){
+  if(!inscricao) return;
+  const { endpoint } = inscricao;
+  await inscricao.unsubscribe().catch(() => {});
+  inscricao = null;
+  await supabase.from('push_subscriptions').delete().eq('endpoint', endpoint);
+  renderLembretes();
+}
+$('#swPush').addEventListener('click', async e => { const b = e.currentTarget; b.disabled = true; try{ await (inscricao ? desligarPush() : ligarPush()); } finally { b.disabled = false; } });
+$('#lembreteOpcoes').addEventListener('click', async e => {
+  const b = e.target.closest('[data-lembrete]'); if(!b) return;
+  const k = b.dataset.lembrete; lembretes[k] = !lembretes[k];
+  if(!await salvarLembretes()) lembretes[k] = !lembretes[k];
+  renderLembretes();
+});
+$('#lembreteOpcoes').addEventListener('change', async e => {
+  const k = e.target.dataset.lembreteCampo; if(!k) return;
+  const antes = lembretes[k];
+  if(e.target.value) lembretes[k] = k === 'agua_intervalo_min' ? +e.target.value : e.target.value;
+  if(lembretes.agua_de.slice(0,5) >= lembretes.agua_ate.slice(0,5)){ lembretes[k] = antes; toast('O início precisa ser antes do fim.'); }
+  else if(await salvarLembretes()) toast('Lembrete atualizado.'); else lembretes[k] = antes;
+  renderLembretes();
+});
+
+/* ===================== APP INSTALÁVEL ===================== */
+const ICONES_APP = [['vidro','Vidro'],['vidro-claro','Vidro claro'],['vidro-escuro','Vidro escuro'],['claro','Claro'],['escuro','Escuro'],['marca','Degradê'],['aurora','Aurora'],['pordosol','Pôr do sol']];
+const ehIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function renderApp(){
+  const app = window.nivoraApp;
+  $('#appIcone').src = `/icones/${app.icone}-192.png`;
+  $('#appTitulo').textContent = app.instalado ? 'App instalado' : 'Instale o NIVORA';
+  $('#appTexto').textContent = app.instalado ? 'Você já pode abrir pelo ícone, sem passar pelo navegador.' : 'Abre em tela cheia, direto pelo ícone. Não ocupa quase nada.';
+  $('#appInstalar').style.display = app.instalado ? 'none' : '';
+  $('#iconeAjuda').textContent = app.instalado ? 'O ícone é definido na instalação. Para trocar, escolha aqui, remova o app e instale de novo.' : 'Escolha antes de instalar.';
+  $('#iconeGrid').innerHTML = ICONES_APP.map(([slug, nome]) => `<button type="button" class="avatar-opt ${app.icone===slug?'ativo':''}" data-icone="${slug}" aria-pressed="${app.icone===slug}"><img src="/icones/${slug}-192.png" alt="" width="60" height="60" loading="lazy"><span>${nome}</span></button>`).join('');
+}
+$('#iconeGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-icone]'); if(!b) return;
+  const app = window.nivoraApp, slug = b.dataset.icone;
+  if(slug === app.icone) return;
+  try{ localStorage.setItem('nivora_icone', slug); }catch(err){}
+  app.usarIcone(slug);
+  // o convite que o navegador já entregou carrega o ícone antigo: recarrega para ele ler o novo
+  if(app.convite){ location.reload(); return; }
+  renderApp();
+  toast('Ícone escolhido.');
+});
+$('#appInstalar').addEventListener('click', async () => {
+  const app = window.nivoraApp;
+  if(app.convite){
+    const convite = app.convite; app.convite = null; // cada convite só pode ser usado uma vez
+    convite.prompt();
+    const { outcome } = await convite.userChoice;
+    if(outcome === 'accepted') toast('Instalando o NIVORA.');
+    return;
+  }
+  const passos = ehIOS ? ['Toque em <b>Compartilhar</b>, o quadrado com a seta para cima.','Escolha <b>Adicionar à Tela de Início</b>.','Confirme em <b>Adicionar</b>. O ícone escolhido já aparece ali.']
+    : /Android/.test(navigator.userAgent) ? ['Abra o menu do navegador, os <b>três pontinhos</b>.','Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.','Confirme em <b>Instalar</b>.']
+    : ['Abra o NIVORA no <b>Chrome</b> ou no <b>Edge</b>.','Clique no ícone de <b>instalar</b>, no fim da barra de endereço.','Confirme em <b>Instalar</b>. No Safari do Mac, use Arquivo e depois <b>Adicionar ao Dock</b>.'];
+  $('#instalarPassos').innerHTML = passos.map(p => `<li><span>${p}</span></li>`).join('');
+  $('#instalarOverlay').classList.add('on');
+});
+$('#instalarOverlay').addEventListener('click', e => { if(e.target.id === 'instalarOverlay' || e.target.closest('#instalarFechar')) $('#instalarOverlay').classList.remove('on'); });
+addEventListener('nivora-app', renderApp);
+renderApp();
+
 /* ===================== INÍCIO ===================== */
 const MESES_LONGO = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const DIAS_ABREV = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
@@ -2960,7 +3234,7 @@ function renderBusca(){
     {t:'Novo hábito', d:'Criar', ic:'plus', f:() => openHabitModal()},
     {t:'Nova meta', d:'Criar', ic:'plus', f:() => { irPara('metas'); $('#newGoal').click(); }},
     ...metas.map(m => ({t:m.nome, d:'Meta', em:m.em, f:() => irPara('metas')})),
-    ...[['hoje','Hoje','home'],['habitos','Hábitos','list'],['metas','Metas','flag'],['foco','Foco','timer'],['estatisticas','Progresso','chart'],['calendario','Calendário','cal'],['relatorios','Revisão semanal','note'],['conquistas','Conquistas','medal'],['missoes','Missões','target'],['loja','Loja','bag'],['configuracoes','Ajustes','gear']].map(([p, t, i]) => ({t, d:'Abrir', ic:i, f:() => irPara(p)})),
+    ...[['hoje','Hoje','home'],['habitos','Hábitos','list'],['metas','Metas','flag'],['agua','Água','drop'],['foco','Foco','timer'],['estatisticas','Progresso','chart'],['calendario','Calendário','cal'],['relatorios','Revisão semanal','note'],['conquistas','Conquistas','medal'],['missoes','Missões','target'],['loja','Loja','bag'],['configuracoes','Ajustes','gear']].map(([p, t, i]) => ({t, d:'Abrir', ic:i, f:() => irPara(p)})),
   ];
   buscaItens = todos.filter(i => semAcento(i.t.toLowerCase()).includes(q)).slice(0, 8);
   buscaSel = Math.min(buscaSel, Math.max(0, buscaItens.length - 1));
@@ -2977,7 +3251,7 @@ $('#buscaLista').addEventListener('click', e => { const b = e.target.closest('[d
 $('#buscaOverlay').addEventListener('click', e => { if(e.target === $('#buscaOverlay')) fecharBusca(); });
 document.addEventListener('keydown', e => {
   if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); abrirBusca(); return; }
-  if(e.key === 'Escape'){ fecharBusca(); closeHabitModal(); closeGoalModal(); $('#dayModalOverlay').classList.remove('on'); $('#notifPanel').classList.remove('on'); sairDaTelaCheia(); }
+  if(e.key === 'Escape'){ fecharBusca(); closeHabitModal(); closeGoalModal(); $('#dayModalOverlay').classList.remove('on'); $('#instalarOverlay').classList.remove('on'); fecharAguaModal(); $('#notifPanel').classList.remove('on'); sairDaTelaCheia(); }
   if((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.cell[data-data]')){ e.preventDefault(); e.target.click(); }
 });
 document.addEventListener('click', e => { if(e.target.closest('[data-novo-habito]')) openHabitModal(); });
@@ -2999,6 +3273,8 @@ go(location.hash.slice(1) || 'hoje');
 atualizarCabecalhoData();
 loadProfile();
 loadHabits().then(loadGoals);
+loadAgua();
+loadLembretes();
 </script>
 </body>
 </html>

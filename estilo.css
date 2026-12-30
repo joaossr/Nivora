@@ -250,6 +250,9 @@ body.foco-cheio .sidebar,body.foco-cheio .tabbar{visibility:hidden}
 .shop .buy{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;flex-wrap:wrap} .shop .price{font-size:18px}
 
 /* ---------- ajustes, modais, avisos ---------- */
+.app-topo{display:flex;gap:18px;align-items:center;padding:4px 0 18px} .app-topo img{flex:none;filter:drop-shadow(0 8px 18px rgba(30,20,80,.28))} .app-topo p{color:var(--muted);font-size:14px;margin:2px 0 12px}
+.icones .avatar-opt img{width:60px;height:60px;filter:drop-shadow(0 3px 8px rgba(30,20,80,.22))}
+.passos{list-style:none;padding:0;margin:6px 0 20px;display:grid;gap:14px;counter-reset:p} .passos li{display:flex;gap:12px;align-items:center;counter-increment:p} .passos li:before{content:counter(p);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:650;font-size:14px;background:var(--suave);color:var(--sobre-suave)}
 .escolhas{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px}
 .avatar-opt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:16px;font-size:12px;border:2px solid transparent} .avatar-opt:hover:not(:disabled){background:var(--fill)}
 .avatar-opt.ativo{border-color:var(--violet);background:var(--suave)} .avatar-opt:disabled{cursor:not-allowed;color:var(--muted)}
@@ -262,6 +265,22 @@ body.foco-cheio .sidebar,body.foco-cheio .tabbar{visibility:hidden}
 .linha-marca{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:15px;background:var(--fill);cursor:pointer} .linha-marca:has(input:checked){background:var(--suave)}
 .linha-marca input[type=checkbox]{width:20px;height:20px;accent-color:var(--violet);flex:none}
 #buscaLista button{display:flex;width:100%;align-items:center;gap:13px;min-height:50px;padding:0 12px;border-radius:14px;text-align:left} #buscaLista button.sel,#buscaLista button:hover{background:var(--fill)}
+/* ---------- água ---------- */
+:root{--garrafa-vidro:rgba(90,120,255,.09);--garrafa-linha:rgba(70,80,170,.34)} [data-modo="escuro"]{--garrafa-vidro:rgba(255,255,255,.06);--garrafa-linha:rgba(255,255,255,.34)}
+.garrafa{display:block;height:auto;overflow:visible;filter:drop-shadow(0 14px 22px rgba(40,60,190,.22))}
+.garrafa-nivel{transform:translateY(300px);transition:transform 1s cubic-bezier(.25,.9,.3,1)}
+.garrafa-marca{font:600 11px Geist,sans-serif;fill:var(--txt);opacity:.55}
+.onda{animation:onda 4s linear infinite} .onda.tras{animation-duration:6.5s;animation-direction:reverse} @keyframes onda{to{transform:translateX(-160px)}}
+.bolhas{opacity:.4;animation:bolhas 3.5s ease-in-out infinite alternate} @keyframes bolhas{to{transform:translateY(-10px)}}
+body.sem-anim .onda,body.sem-anim .bolhas{animation:none}
+.agua-card{display:flex;gap:18px;align-items:center} .agua-card>div:first-child{width:84px;flex:none} .agua-card .card-h{margin-bottom:4px}
+.agua-n{color:var(--muted)} .agua-n b{font-size:24px;letter-spacing:-.03em;color:var(--txt)} .agua-n.grande b{font-size:52px;line-height:1.1}
+.agua-acoes{flex:1 0 100%} .agua-acoes .goles .btn{flex:1 1 auto} .agua-grande{display:flex;flex-wrap:wrap;gap:22px 34px;align-items:center;padding:30px} .agua-grande>div:first-child{width:190px;flex:none}
+.goles{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px} .goles .btn{padding:0 13px} .goles .btn .i{width:16px;height:16px} .agua-card .goles .btn{padding:0 10px;font-size:13px;gap:3px}
+.agua-semana{display:flex;gap:10px;height:190px;position:relative} .agua-dia{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;font-size:12px;color:var(--muted)} .agua-dia small{height:24px;line-height:24px} .agua-dia span{height:24px;line-height:28px}
+.agua-dia div{flex:1;width:100%;max-width:38px;display:flex;align-items:flex-end;border-radius:11px;background:var(--fill);overflow:hidden} .agua-dia b{display:block;width:100%;border-radius:11px;background:linear-gradient(#5FC8FF,#1E9BFF);opacity:.6;transition:height .6s} .agua-dia b.ok{background:linear-gradient(#5FE3FF,#1E9BFF 50%,#6C4DFF);opacity:1}
+.agua-meta{position:absolute;left:0;right:0;border-top:2px dashed var(--line-2);z-index:1} .agua-meta span{position:absolute;right:0;bottom:2px;font:500 11px Geist,sans-serif;color:var(--muted)}
+.lembrete-h{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:0 0 14px;font-size:14px;color:var(--muted)} .lembrete-h label{display:flex;align-items:center;gap:7px} .lembrete-h input,.lembrete-h select,.srow input[type=time]{width:auto;min-height:40px;padding:0 10px}
 .notif-wrap{position:relative}
 .notif-panel{position:absolute;top:calc(100% + 10px);right:0;width:340px;max-width:calc(100vw - 32px);border-radius:24px;padding:18px;background:var(--folha);z-index:70;display:none} .notif-panel.on{display:block}
 .notif-head{font-weight:600;font-size:17px;margin-bottom:6px}
@@ -276,12 +295,14 @@ body.sem-anim *,body.sem-anim *::before,body.sem-anim *::after{animation:none!im
 @media (max-width:1180px){.resumo{grid-template-columns:1fr auto}.resumo .week{grid-column:1/-1;grid-row:2}.duas{grid-template-columns:1fr}.loja-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){
   body{font-size:15px;padding-bottom:104px}
-  .sidebar{display:none} .shell{padding:12px 16px} .main{padding:6px 0 0}
+  .sidebar{display:none} .shell{padding:calc(12px + env(safe-area-inset-top)) 16px 12px} .main{padding:6px 0 0}
   body[data-page="hoje"] .fundo{background:var(--fundo-cel) 50% 40%/cover;height:400px}
   .topbar h1,body[data-page="hoje"] .topbar h1{font-size:29px} body[data-page="hoje"] .topbar{min-height:150px}
   .topbar p{font-size:14px} .top-actions{gap:8px} .top-actions .pil kbd,.top-actions .pil .rot{display:none} .top-actions .busca{padding:0}
+  .topbar{position:relative;z-index:5} .notif-wrap{position:static} .notif-panel{left:0;right:0;top:58px;width:auto;max-width:none}
+  .agua-grande{padding:22px 18px;gap:20px} .agua-grande>div:first-child{width:112px} .agua-n.grande b{font-size:38px}
   .topbar .coins{display:none} body[data-page="missoes"] .topbar .coins,body[data-page="loja"] .topbar .coins{display:inline-flex} body[data-page="missoes"] .busca,body[data-page="loja"] .busca{display:none}
-  .tabbar{display:flex;position:fixed;left:14px;right:14px;bottom:14px;height:68px;border-radius:34px;padding:5px;z-index:60}
+  .tabbar{display:flex;position:fixed;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));height:68px;border-radius:34px;padding:5px;z-index:60}
   .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:550;border-radius:29px}
   .tabbar a.active{background:var(--suave);color:var(--sobre-suave)}
   .so-cel{display:inline-flex} .nivel-card{display:block}
